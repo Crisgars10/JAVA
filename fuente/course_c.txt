@@ -1,0 +1,723 @@
+@module m4 | Programas más reales | Excepciones, colecciones, ficheros y una primera toma de contacto con lambdas y streams.
+
+@lesson m4-1 | Excepciones | 14
+Una excepción es un error que ocurre **mientras el programa se ejecuta**. Si no la controlas, el programa se detiene. Con `try/catch` decides qué hacer.
+@code Main.java
+public class Main {
+    public static void main(String[] args) {
+        try {
+            int x = Integer.parseInt("abc");
+            System.out.println(10 / x);
+        } catch (NumberFormatException e) {
+            System.out.println("No es un número: " + e.getMessage());
+        } catch (ArithmeticException e) {
+            System.out.println("División por cero");
+        } finally {
+            System.out.println("Esto se ejecuta siempre");
+        }
+    }
+}
+@out
+No es un número: For input string: "abc"
+Esto se ejecuta siempre
+@end
+@list
+- `try`: el código que puede fallar.
+- `catch`: qué hacer si falla con ese tipo de excepción. Se ejecuta el primero que encaja.
+- `finally`: se ejecuta siempre, haya error o no. Se usa para liberar recursos.
+@end
+@h Dos familias
+@table
+Tipo | Ejemplos | ¿Obliga a controlarlas?
+**Checked** (comprobadas) | `IOException`, `FileNotFoundException`, las tuyas que extiendan `Exception` | Sí: o `try/catch` o `throws`
+**Unchecked** (no comprobadas) | `NullPointerException`, `ArrayIndexOutOfBoundsException`, `NumberFormatException` | No: son fallos de programación
+@end
+@h Lanzar tus propias excepciones
+@code Main.java
+class SaldoInsuficienteException extends Exception {
+    public SaldoInsuficienteException(String mensaje) {
+        super(mensaje);
+    }
+}
+
+class Cuenta {
+    private double saldo = 100;
+
+    void retirar(double cantidad) throws SaldoInsuficienteException {
+        if (cantidad > saldo) {
+            throw new SaldoInsuficienteException("Faltan " + (cantidad - saldo) + " €");
+        }
+        saldo -= cantidad;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Cuenta c = new Cuenta();
+        try {
+            c.retirar(250);
+        } catch (SaldoInsuficienteException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+@out
+Error: Faltan 150.0 €
+@end
+@h Patrón útil: repetir hasta que el dato sea válido
+@code
+int n = 0;
+boolean ok = false;
+while (!ok) {
+    try {
+        System.out.print("Número: ");
+        n = Integer.parseInt(sc.nextLine());
+        ok = true;
+    } catch (NumberFormatException e) {
+        System.out.println("Eso no es un número, repite.");
+    }
+}
+@end
+@tip
+`throw` **lanza** una excepción; `throws` en la firma **avisa** de que el método puede lanzarla. Se confunden mucho.
+@end
+
+@quiz
+? ¿Qué se imprime al ejecutar este bloque?
+| try { System.out.print("A"); int r = 5 / 0; System.out.print("B"); }
+| catch (ArithmeticException e) { System.out.print("C"); }
+| finally { System.out.print("D"); }
+- `ABCD`
+- `AD`
++ `ACD`
+- `ABD`
+= Imprime `A`, falla la división, salta al `catch` (`C`), no llega a `B`, y `finally` siempre se ejecuta (`D`).
+? ¿Cuál de estas es una excepción *checked*?
+- `NullPointerException`
+- `ArithmeticException`
++ `IOException`
+- `ArrayIndexOutOfBoundsException`
+= Las `RuntimeException` y sus hijas no se comprueban. `IOException` sí, y el compilador te obliga a tratarla.
+? ¿Qué hace la palabra `throws` en `void retirar() throws MiExcepcion`?
+- Lanza la excepción
++ Declara que el método puede lanzar esa excepción y quien lo llame debe tratarla
+- Captura la excepción
+- Evita que se lance
+= `throw` lanza; `throws` avisa en la firma.
+@end
+
+@task
+Pide dos enteros y muestra su división. Controla que lo escrito sea un número y que el divisor no sea 0, con un mensaje distinto para cada caso.
+@hint
+`Integer.parseInt` lanza `NumberFormatException`; dividir enteros entre 0 lanza `ArithmeticException`. Haz dos `catch`.
+@solution
+import java.util.Scanner;
+
+public class Division {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.print("Dividendo: ");
+            int a = Integer.parseInt(sc.nextLine());
+            System.out.print("Divisor: ");
+            int b = Integer.parseInt(sc.nextLine());
+            System.out.println("Resultado: " + (a / b));
+        } catch (NumberFormatException e) {
+            System.out.println("Debes escribir números enteros.");
+        } catch (ArithmeticException e) {
+            System.out.println("No se puede dividir entre cero.");
+        }
+    }
+}
+@end
+
+@lesson m4-2 | ArrayList | 14
+Un array tiene tamaño fijo. `ArrayList` es una lista que **crece y encoge** sola. Se declara con el tipo de lo que guarda entre `< >`.
+@code Main.java
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<String> nombres = new ArrayList<>();
+        nombres.add("Ana");
+        nombres.add("Luis");
+        nombres.add(0, "Zoe");               // [Zoe, Ana, Luis]
+        System.out.println(nombres.get(1));  // Ana
+        nombres.set(1, "Anabel");            // [Zoe, Anabel, Luis]
+        nombres.remove("Luis");              // [Zoe, Anabel]
+        System.out.println(nombres.size());  // 2
+        System.out.println(nombres);         // [Zoe, Anabel]
+    }
+}
+@out
+Ana
+2
+[Zoe, Anabel]
+@end
+@table
+Quiero... | Método
+Añadir al final / en una posición | `add(x)` / `add(i, x)`
+Leer / cambiar | `get(i)` / `set(i, x)`
+Borrar | `remove(i)` o `remove(objeto)`
+Saber cuántos hay / si está | `size()` / `contains(x)` / `isEmpty()`
+@end
+@warn
+No admite primitivos: `ArrayList<int>` no compila. Usa las clases envoltorio: `ArrayList<Integer>`, `ArrayList<Double>`... En una lista de `Integer`, `remove(1)` borra la **posición** 1, no el valor 1.
+@end
+@h Ordenar y filtrar listas de objetos
+@code Main.java
+import java.util.ArrayList;
+import java.util.Collections;
+
+class Alumno implements Comparable<Alumno> {
+    String nombre;
+    double nota;
+
+    Alumno(String nombre, double nota) {
+        this.nombre = nombre;
+        this.nota = nota;
+    }
+
+    @Override
+    public int compareTo(Alumno otro) {
+        return Double.compare(otro.nota, this.nota);   // de mayor a menor nota
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + nota + ")";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Alumno> clase = new ArrayList<>();
+        clase.add(new Alumno("Eva", 8.5));
+        clase.add(new Alumno("Leo", 6.0));
+        clase.add(new Alumno("Noa", 9.2));
+
+        Collections.sort(clase);                                // usa compareTo
+        System.out.println(clase);
+        clase.sort((a, b) -> a.nombre.compareTo(b.nombre));     // por nombre
+        System.out.println(clase);
+        clase.removeIf(a -> a.nota < 7);                        // borra los suspensos
+        System.out.println(clase);
+    }
+}
+@out
+[Noa (9.2), Eva (8.5), Leo (6.0)]
+[Eva (8.5), Leo (6.0), Noa (9.2)]
+[Eva (8.5), Noa (9.2)]
+@end
+@warn
+Si borras elementos con `remove` dentro de un `for-each` sobre la misma lista, salta `ConcurrentModificationException`. Usa `removeIf` o un `Iterator`.
+@end
+
+@quiz
+? ¿Qué contiene `l` al final?
+| ArrayList<String> l = new ArrayList<>();
+| l.add("a"); l.add("b"); l.add(1, "c");
+- `[a, b, c]`
++ `[a, c, b]`
+- `[c, a, b]`
+- `[a, b]`
+= `add(1, "c")` inserta en la posición 1 y desplaza la `b` hacia la derecha.
+? ¿Qué hace esto?
+| ArrayList<Integer> n = new ArrayList<>(List.of(10, 20, 30));
+| n.remove(1);
+- Quita el valor 1, que no existe
++ Quita el elemento de la posición 1 (el 20)
+- Da error de compilación
+- Quita el último
+= Con un `int` como argumento, se interpreta como índice. Para borrar el valor usarías `n.remove(Integer.valueOf(20))`.
+? ¿Por qué `ArrayList<int>` no compila?
+- Porque `int` es demasiado grande
++ Porque los genéricos solo aceptan clases, no tipos primitivos
+- Porque falta un `import`
+- Compila sin problema
+= Para guardar enteros se usa su envoltorio: `ArrayList<Integer>`. Java convierte entre `int` e `Integer` automáticamente.
+@end
+
+@task
+Haz un gestor de tareas por consola con `ArrayList<String>`: menú para añadir, listar numeradas y borrar por número.
+@hint
+Al listar, muestra `i + 1` para que el usuario vea el 1 como primera tarea; al borrar, resta 1 al número que escriba. Comprueba que esté entre 1 y `size()`.
+@solution
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Tareas {
+    public static void main(String[] args) {
+        ArrayList<String> tareas = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+        int op;
+        do {
+            System.out.println("1. Añadir  2. Listar  3. Borrar  0. Salir");
+            op = Integer.parseInt(sc.nextLine());
+            if (op == 1) {
+                System.out.print("Tarea: ");
+                tareas.add(sc.nextLine());
+            } else if (op == 2) {
+                for (int i = 0; i < tareas.size(); i++) {
+                    System.out.println((i + 1) + ". " + tareas.get(i));
+                }
+            } else if (op == 3) {
+                System.out.print("Número a borrar: ");
+                int n = Integer.parseInt(sc.nextLine());
+                if (n >= 1 && n <= tareas.size()) tareas.remove(n - 1);
+            }
+        } while (op != 0);
+    }
+}
+@end
+
+@lesson m4-3 | HashMap y HashSet | 12
+Un `HashMap` guarda pares **clave → valor** y busca por clave al instante. Un `HashSet` guarda elementos **sin repetir**.
+@code Main.java
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> edades = new HashMap<>();
+        edades.put("Ana", 20);
+        edades.put("Luis", 22);
+        edades.put("Ana", 21);                         // sustituye: las claves son únicas
+        System.out.println(edades.get("Ana"));         // 21
+        System.out.println(edades.getOrDefault("Zoe", 0));   // 0
+        System.out.println(edades.containsKey("Luis")); // true
+        edades.remove("Luis");
+        for (Map.Entry<String, Integer> e : edades.entrySet()) {
+            System.out.println(e.getKey() + " -> " + e.getValue());
+        }
+    }
+}
+@out
+21
+0
+true
+Ana -> 21
+@end
+@h Patrón estrella: contar ocurrencias
+@code Main.java
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        String[] palabras = "a b a c b a".split(" ");
+        Map<String, Integer> cuenta = new HashMap<>();
+        for (String p : palabras) {
+            cuenta.put(p, cuenta.getOrDefault(p, 0) + 1);
+        }
+        System.out.println(cuenta);
+    }
+}
+@out
+{a=3, b=2, c=1}
+@end
+@h HashSet
+@code
+Set<Integer> unicos = new HashSet<>(List.of(3, 1, 3, 2, 1));
+System.out.println(unicos.size());      // 3
+System.out.println(unicos.contains(2)); // true
+@end
+@table
+Colección | Ordenada | Duplicados | Úsala para
+`ArrayList` | Por posición | Sí | Una lista normal
+`HashMap` | No garantizado | Claves no | Buscar por clave (DNI, código...)
+`HashSet` | No garantizado | No | Quitar repetidos, comprobar pertenencia
+`TreeMap` / `TreeSet` | Por orden natural | Igual que sus equivalentes | Cuando necesitas el resultado ordenado
+@end
+@tip
+El orden en que un `HashMap` muestra sus claves **no está garantizado**. Si necesitas el orden de inserción usa `LinkedHashMap`.
+@end
+
+@quiz
+? ¿Qué devuelve `edades.get("Pepe")` si esa clave no existe?
+- Lanza una excepción
+- `0`
++ `null`
+- Una cadena vacía
+= `get` devuelve `null` cuando no hay clave. Para tener un valor por defecto, usa `getOrDefault`.
+? ¿Cuántos elementos tiene el mapa?
+| Map<String,Integer> m = new HashMap<>();
+| m.put("a", 1); m.put("b", 2); m.put("a", 3);
+- 3
++ 2
+- 1
+- 0
+= Poner de nuevo la clave `"a"` sustituye su valor: quedan `a=3` y `b=2`.
+? ¿Qué estructura elegirías para guardar alumnos buscándolos por su DNI?
+- `ArrayList<Alumno>`
+- `HashSet<Alumno>`
++ `HashMap<String, Alumno>`
+- Un array de `String`
+= La clave es el DNI y el valor el alumno: la búsqueda no recorre toda la colección.
+@end
+
+@task
+Cuenta cuántas veces aparece cada carácter (sin contar espacios) en la frase `"hola mundo"`.
+@hint
+`frase.toCharArray()` te da un array de `char`. El mapa será `Map<Character, Integer>`.
+@solution
+import java.util.HashMap;
+import java.util.Map;
+
+public class Frecuencia {
+    public static void main(String[] args) {
+        String frase = "hola mundo";
+        Map<Character, Integer> cuenta = new HashMap<>();
+        for (char c : frase.toCharArray()) {
+            if (c != ' ') cuenta.put(c, cuenta.getOrDefault(c, 0) + 1);
+        }
+        for (Map.Entry<Character, Integer> e : cuenta.entrySet()) {
+            System.out.println(e.getKey() + ": " + e.getValue());
+        }
+    }
+}
+@end
+
+@lesson m4-4 | Ficheros de texto | 14
+Leer y escribir ficheros siempre puede fallar (no existe, sin permisos...), así que lanza `IOException`, que es *checked*: obligatoriamente va dentro de `try/catch`. La forma moderna es `try-with-resources`, que **cierra el fichero solo**.
+@code MediaNotas.java
+import java.io.*;
+
+public class MediaNotas {
+    public static void main(String[] args) {
+        double suma = 0;
+        int n = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader("notas.csv"))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                String[] partes = linea.split(";");     // "Ana;7.5"
+                suma += Double.parseDouble(partes[1]);
+                n++;
+            }
+        } catch (IOException e) {
+            System.out.println("No se pudo leer: " + e.getMessage());
+            return;
+        }
+        if (n > 0) System.out.printf("Media: %.2f%n", suma / n);
+    }
+}
+@end
+@h Escribir
+@code
+// Sobrescribe el fichero
+try (PrintWriter pw = new PrintWriter(new FileWriter("salida.txt"))) {
+    pw.println("Primera línea");
+    pw.printf("Total: %d%n", 5);
+} catch (IOException e) {
+    System.out.println("Error: " + e.getMessage());
+}
+
+// Añadir al final en vez de sobrescribir: segundo argumento true
+new FileWriter("salida.txt", true);
+@end
+@h Atajos con java.nio
+@code
+import java.nio.file.*;
+import java.util.List;
+
+List<String> lineas = Files.readAllLines(Path.of("datos.txt"));
+Files.writeString(Path.of("copia.txt"), "contenido");
+boolean existe = Files.exists(Path.of("datos.txt"));
+@end
+@warn
+Las rutas relativas (`"notas.csv"`) se buscan en el **directorio de trabajo**, que no siempre es donde está tu `.java`. En el IDE suele ser la carpeta raíz del proyecto. Si te dice `FileNotFoundException`, empieza por ahí.
+@end
+
+@quiz
+? ¿Qué ventaja tiene `try-with-resources` frente a un `try` normal?
+- Es más rápido
++ Cierra el recurso automáticamente al terminar, aunque haya excepción
+- Evita escribir `catch`
+- Permite leer ficheros binarios
+= Cualquier clase que implemente `AutoCloseable` se cierra sola al salir del bloque.
+? ¿Qué hace `new FileWriter("a.txt")` si el fichero ya existe?
+- Añade al final
++ Lo sobrescribe, perdiendo el contenido anterior
+- Lanza una excepción
+- Crea `a.txt.1`
+= Para añadir hay que usar `new FileWriter("a.txt", true)`.
+? ¿Qué devuelve `br.readLine()` cuando se acaba el fichero?
+- Una cadena vacía
+- Lanza `EOFException`
++ `null`
+- `-1`
+= Por eso el bucle típico es `while ((linea = br.readLine()) != null)`.
+@end
+
+@task
+Guarda en `agenda.txt` los nombres que escriba el usuario (uno por línea, hasta que escriba `fin`) y luego lee el fichero y muéstralo.
+@hint
+Dos bloques `try-with-resources`: uno con `PrintWriter` para escribir y otro con `BufferedReader` para leer.
+@solution
+import java.io.*;
+import java.util.Scanner;
+
+public class Agenda {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try (PrintWriter pw = new PrintWriter(new FileWriter("agenda.txt"))) {
+            String nombre;
+            while (!(nombre = sc.nextLine()).equals("fin")) {
+                pw.println(nombre);
+            }
+        } catch (IOException e) {
+            System.out.println("Error al escribir: " + e.getMessage());
+            return;
+        }
+        try (BufferedReader br = new BufferedReader(new FileReader("agenda.txt"))) {
+            String linea;
+            while ((linea = br.readLine()) != null) System.out.println(linea);
+        } catch (IOException e) {
+            System.out.println("Error al leer: " + e.getMessage());
+        }
+    }
+}
+@end
+
+@lesson m4-5 | Lambdas y streams | 12
+Una **lambda** es una función corta sin nombre: `(a, b) -> a + b`. Un **stream** es una cadena de operaciones sobre una colección (filtrar, transformar, reducir). Es lo mismo que harías con un bucle, escrito en forma declarativa.
+@code Main.java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(5, 12, 8, 3, 20);
+
+        List<Integer> mayores = nums.stream()
+                .filter(n -> n > 7)
+                .sorted()
+                .toList();
+        System.out.println(mayores);
+
+        int suma = nums.stream().mapToInt(Integer::intValue).sum();
+        System.out.println(suma);
+
+        List<String> nombres = List.of("ana", "luis", "eva");
+        nombres.stream()
+               .map(String::toUpperCase)
+               .forEach(System.out::println);
+    }
+}
+@out
+[8, 12, 20]
+48
+ANA
+LUIS
+EVA
+@end
+@list
+- `filter`: se queda con los que cumplen una condición.
+- `map`: transforma cada elemento.
+- `sorted`: ordena.
+- `forEach`, `toList`, `sum`, `count`, `average`: son las operaciones **finales**, las que producen un resultado.
+@end
+@tip
+Dominar los bucles es lo primero. Si en el examen te piden un recorrido a mano, haz el bucle. Los streams son un atajo que conviene reconocer cuando los veas en código ajeno.
+@end
+
+@quiz
+? ¿Qué devuelve `List.of(1, 2, 3, 4).stream().filter(n -> n % 2 == 0).toList()`?
+- `[1, 3]`
++ `[2, 4]`
+- `[1, 2, 3, 4]`
+- `[2, 4]` pero modificando la lista original
+= `filter` conserva los que cumplen la condición. Los streams no modifican la colección original.
+? ¿Qué es `n -> n > 7`?
+- Un método de la clase `Integer`
++ Una lambda: una función anónima que recibe `n` y devuelve un `boolean`
+- Un operador
+- Una variable
+= Es una forma compacta de escribir un método sin nombre.
+? ¿Cuál de estas es una operación **final** de un stream?
+- `filter`
+- `map`
+- `sorted`
++ `forEach`
+= Las intermedias devuelven otro stream. Las finales consumen el stream y producen un resultado o un efecto.
+@end
+
+@task
+Con una lista de alumnos (nombre y nota), calcula la nota media de los aprobados (nota >= 5) y muestra los nombres ordenados alfabéticamente.
+@hint
+Usa un `record` para crear el alumno en una línea. `filter` → `mapToDouble` → `average().orElse(0)` para la media; `sorted` con un comparador para los nombres.
+@solution
+import java.util.List;
+
+public class Notas {
+    record Alumno(String nombre, double nota) {}
+
+    public static void main(String[] args) {
+        List<Alumno> clase = List.of(
+                new Alumno("Eva", 8.5), new Alumno("Leo", 4.0),
+                new Alumno("Noa", 9.2), new Alumno("Ian", 5.5));
+
+        double media = clase.stream()
+                .filter(a -> a.nota() >= 5)
+                .mapToDouble(Alumno::nota)
+                .average().orElse(0);
+        System.out.println("Media de aprobados: " + media);
+
+        clase.stream()
+             .sorted((a, b) -> a.nombre().compareTo(b.nombre()))
+             .forEach(a -> System.out.println(a.nombre()));
+    }
+}
+@end
+
+@module m5 | Rematar | Entender los mensajes de error y juntar todo en un proyecto.
+
+@lesson m5-1 | Leer los errores del compilador | 10
+Cuando algo falla, Java te dice **qué** y **dónde**. La mayor parte de la frustración desaparece cuando aprendes a leer esos mensajes. Esta tabla cubre casi todo lo que te vas a encontrar.
+@table
+Mensaje | Qué significa | Cómo se arregla
+`';' expected` | Falta un punto y coma, un paréntesis o una llave, normalmente en la línea anterior | Revisa esa línea y la de arriba
+`cannot find symbol` | Nombre mal escrito, falta un `import` o la variable está fuera de ámbito | Compara letra a letra; mayúsculas importan
+`incompatible types: possible lossy conversion from double to int` | Estás metiendo un decimal en un entero | Cambia el tipo o haz casting `(int)`
+`missing return statement` | Hay un camino del método que no llega a `return` | Añade el `return` que falta
+`variable x might not have been initialized` | Usas una variable local sin darle valor | Inicialízala al declararla
+`class X is public, should be declared in a file named X.java` | El nombre del fichero no coincide con la clase | Renombra el fichero o la clase
+`non-static method f() cannot be referenced from a static context` | Llamas desde `main` a un método de instancia sin objeto | Crea un objeto o haz el método `static`
+`unreported exception IOException; must be caught or declared to be thrown` | Una excepción *checked* sin tratar | `try/catch` o `throws`
+`X is abstract; cannot be instantiated` | Haces `new` de una clase abstracta o interfaz | Instancia una subclase concreta
+`NullPointerException` | Usas un objeto que vale `null` | Inicialízalo o comprueba `!= null`
+`ArrayIndexOutOfBoundsException` | Índice fuera del array | Revisa el `<=` del bucle: suele ser `<`
+@end
+@h Cómo leer un stack trace
+Lee de **arriba a abajo**. La primera línea dice el tipo de error y el motivo; las siguientes, la cadena de llamadas. Busca la primera que mencione **tu** clase: ahí está el sitio a mirar.
+@sh
+> Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+>     at Utilidades.suma(Utilidades.java:12)
+>     at Main.main(Main.java:5)
+@end
+@list
+- **Tipo y motivo**: índice 5 en un array de longitud 5.
+- **Dónde**: línea 12 de `Utilidades.java`, dentro del método `suma`.
+- **Quién lo llamó**: `main`, en la línea 5 de `Main.java`.
+@end
+@tip
+Un método de depuración que funciona siempre: imprime el valor de las variables sospechosas justo antes de la línea que falla. Con eso averiguas el 90% de los errores.
+@end
+
+@quiz
+? Escribes `Sistem.out.println("x");`. ¿Qué error da?
+- `';' expected`
++ `package Sistem does not exist` (o `cannot find symbol`)
+- `NullPointerException`
+- `missing return statement`
+= Java no reconoce `Sistem`. Es un error de compilación por un nombre mal escrito.
+? Este código da `non-static method saludar() cannot be referenced from a static context`. ¿Qué pasa?
+| public class App {
+|     void saludar() { System.out.println("hola"); }
+|     public static void main(String[] a) { saludar(); }
+| }
++ Llamas desde `main` (que es `static`) a un método de instancia sin crear un objeto
+- Falta un `import`
+- `saludar` debería ser `private`
+- `main` debería devolver algo
+= Soluciones: hacer `saludar` `static`, o crear `new App().saludar();`.
+? `Exception in thread "main" java.lang.NullPointerException` apunta a `Main.java:7`. ¿Qué miras primero?
+- El `import` de la línea 1
++ La línea 7: qué variable de objeto podría valer `null` ahí
+- Que el fichero se llame `Main.java`
+- Reinstalar Java
+= El número de línea del stack trace es lo más útil: señala dónde se usó el `null`.
+@end
+
+@task
+Encuentra, **sin ejecutarlo**, los tres fallos de este programa y di de qué tipo es cada uno.
+@hint
+Mira el `if` del método, el límite del `for` y la forma de comparar los textos.
+@solution text
+public class Buggy {
+    static int mayor(int a, int b) {
+        if (a > b) {
+            return a;
+        }
+        // FALLO 1 (compilación): falta return si a <= b  ->  missing return statement
+    }
+
+    public static void main(String[] args) {
+        int[] v = {4, 8, 15};
+        for (int i = 0; i <= v.length; i++) {
+        // FALLO 2 (ejecución): <= se sale del array  ->  usar i < v.length
+            System.out.println(mayor(v[i], 10));
+        }
+        String s = new String("hola");
+        if (s == "hola") System.out.println("igual");
+        // FALLO 3 (lógico): == compara referencias  ->  usar s.equals("hola")
+    }
+}
+@end
+
+@lesson m5-2 | Proyecto final: gestor de alumnos | 20
+Este proyecto junta casi todo el temario. Hazlo por pasos y ejecuta después de cada uno. No pases al siguiente hasta que el anterior funcione.
+@steps
+- Clase Alumno :: Atributos privados (`nombre`, `nota`), constructor, getters, `toString()`. Valida que la nota esté entre 0 y 10.
+- Clase Gestor :: Contiene un `ArrayList<Alumno>`. Métodos: `anadir`, `buscar(nombre)`, `media()`, `mejor()`.
+- Menú en Main :: `do-while` con `Scanner`. Cada opción llama a un método del gestor. Controla con `try/catch` que los números sean válidos.
+- Guardar y cargar :: Escribe la lista en `alumnos.csv` (`nombre;nota`) y léela al arrancar con `try-with-resources`.
+- Mejoras :: Una clase `AlumnoBecado` que herede de `Alumno`. Ordenar con `Comparator`. Una interfaz `Evaluable`.
+@end
+@h Esqueleto del gestor
+Fíjate en el reparto de responsabilidades: **Main** habla con el usuario, **Gestor** guarda y calcula, **Alumno** representa un dato. No pongas el cálculo de la media en `Main`.
+@code Gestor.java
+import java.io.IOException;
+import java.util.ArrayList;
+
+public class Gestor {
+    private final ArrayList<Alumno> alumnos = new ArrayList<>();
+
+    public void anadir(Alumno a) { ... }
+    public Alumno buscar(String nombre) { ... }     // null si no existe
+    public double media() { ... }
+    public Alumno mejor() { ... }
+    public void guardar(String ruta) throws IOException { ... }
+    public void cargar(String ruta) throws IOException { ... }
+}
+@end
+@tip
+Cuando trabajes con un proyecto con varias clases, cada clase pública va en **su propio fichero**. Si usas IDE, créalas con "New Class" y se organiza solo.
+@end
+
+@quiz
+? ¿Dónde pondrías el cálculo de la nota media?
+- En `Main`, junto al menú
+- En `Alumno`
++ En `Gestor`, porque es quien conoce a todos los alumnos
+- En un método `static` de `Main`
+= La media depende de la lista completa. Un `Alumno` solo conoce sus propios datos.
+? ¿Qué debería hacer `buscar` cuando no encuentra al alumno?
+- Lanzar `NullPointerException`
++ Devolver `null` (o una excepción propia) y que quien lo llama lo controle
+- Devolver el primer alumno
+- Cerrar el programa
+= Lo importante es decidir un comportamiento claro y documentarlo. `null` es lo más simple para empezar.
+? ¿Qué colección usarías si necesitaras buscar alumnos por DNI rápidamente?
+- `ArrayList<Alumno>`
+- `HashSet<Alumno>`
++ `HashMap<String, Alumno>`
+- `Alumno[]`
+= Búsqueda por clave directa, sin recorrer toda la lista.
+@end
+
+@task
+Reto final: añade a `Gestor` un método `ordenarPorNota()` que ordene la lista de mayor a menor nota con un `Comparator`, y una opción de menú que la muestre.
+@hint
+`alumnos.sort(Comparator.comparingDouble(Alumno::getNota).reversed());` y recorre la lista imprimiendo cada alumno.
+@solution
+public void ordenarPorNota() {
+    alumnos.sort(Comparator.comparingDouble(Alumno::getNota).reversed());
+}
+
+public void listar() {
+    for (Alumno a : alumnos) {
+        System.out.println(a);
+    }
+}
+// No olvides: import java.util.Comparator;
+@end

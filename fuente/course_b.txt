@@ -1,0 +1,855 @@
+@module m2 | Estructuras de datos básicas | Arrays, cadenas de texto y métodos para organizar tu código.
+
+@lesson m2-1 | Arrays | 14
+Un array guarda **varios valores del mismo tipo** con tamaño fijo. Se accede por posición, empezando en 0.
+@code
+int[] notas = new int[5];            // [0, 0, 0, 0, 0]
+int[] pares = {2, 4, 6, 8};
+notas[0] = 7;
+System.out.println(pares.length);    // 4  (sin paréntesis: es un atributo)
+
+for (int i = 0; i < pares.length; i++) {
+    System.out.println(pares[i]);
+}
+for (int p : pares) {                // foreach: recorre todos, sin índice
+    System.out.println(p);
+}
+@end
+@warn
+Los índices válidos van de `0` a `length - 1`. Si te sales, `ArrayIndexOutOfBoundsException`. Y el tamaño **no se puede cambiar** una vez creado el array.
+@end
+@h Matrices (arrays de dos dimensiones)
+Es un array de arrays: primero la fila y después la columna.
+@code
+int[][] m = new int[3][4];       // 3 filas, 4 columnas
+m[1][2] = 9;
+for (int f = 0; f < m.length; f++) {
+    for (int c = 0; c < m[f].length; c++) {
+        System.out.print(m[f][c] + " ");
+    }
+    System.out.println();
+}
+@out
+0 0 0 0
+0 0 9 0
+0 0 0 0
+@end
+@h La clase Arrays
+@code
+import java.util.Arrays;
+
+int[] v = {5, 2, 9, 1};
+Arrays.sort(v);                          // v queda {1, 2, 5, 9}
+System.out.println(Arrays.toString(v));  // [1, 2, 5, 9]
+int[] copia = Arrays.copyOf(v, 6);       // {1, 2, 5, 9, 0, 0}
+@end
+@tip
+Si haces `System.out.println(v)` con un array verás algo como `[I@1b6d3586`. Usa siempre `Arrays.toString(v)`.
+@end
+
+@quiz
+? ¿Qué ocurre al ejecutar esto?
+| int[] a = new int[3];
+| a[3] = 1;
+- Se amplía el array a 4 posiciones
+- Se guarda en la posición 0
++ Lanza `ArrayIndexOutOfBoundsException`
+- No compila
+= El array tiene las posiciones 0, 1 y 2. La 3 no existe. Es un error de ejecución, no de compilación.
+? ¿Qué contiene `s[0]`?
+| String[] s = new String[2];
+- Una cadena vacía `""`
+- `"0"`
++ `null`
+- Nada: da error
+= Los arrays de objetos se crean llenos de `null`. Los de `int` se crean con 0 y los de `boolean` con `false`.
+? ¿Cuántos elementos tiene `new int[3][4]`?
+- 7
++ 12
+- 3
+- 4
+= 3 filas × 4 columnas = 12.
+@end
+
+@task
+Lee 5 números decimales en un array. Calcula la media y muestra cuáles están por encima de ella.
+@hint
+Dos recorridos: el primero lee y va sumando; el segundo, ya con la media calculada, compara cada elemento con ella.
+@solution
+import java.util.Scanner;
+
+public class MediaArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] n = new double[5];
+        double suma = 0;
+        for (int i = 0; i < n.length; i++) {
+            System.out.print("Número " + (i + 1) + ": ");
+            n[i] = sc.nextDouble();
+            suma += n[i];
+        }
+        double media = suma / n.length;
+        System.out.printf("Media: %.2f%n", media);
+        for (double x : n) {
+            if (x > media) System.out.println(x + " está por encima");
+        }
+    }
+}
+@end
+
+@lesson m2-2 | Strings en profundidad | 12
+Un `String` es un **objeto inmutable**: sus métodos nunca modifican el original, devuelven uno nuevo.
+@code
+String s = "Hola Mundo";
+s.length();             // 10
+s.charAt(0);            // 'H'
+s.substring(0, 4);      // "Hola"
+s.indexOf("Mundo");     // 5   (-1 si no está)
+s.contains("Mun");      // true
+s.replace("o", "0");    // "H0la Mund0"
+s.toUpperCase();        // "HOLA MUNDO"
+s.split(" ");           // ["Hola", "Mundo"]
+@end
+@warn
+Como son inmutables, `s.toUpperCase();` **sin asignar** no cambia `s`. Hay que escribir `s = s.toUpperCase();`.
+@end
+@h Comparar textos
+@code
+String a = new String("java");
+String b = new String("java");
+System.out.println(a == b);                           // false: objetos distintos
+System.out.println(a.equals(b));                      // true: mismo contenido
+System.out.println("Java".equalsIgnoreCase("JAVA"));  // true
+@end
+@tip
+Regla simple: con `String` compara **siempre** con `.equals()`. Con primitivos (`int`, `char`...) se usa `==`.
+@end
+@h Construir texto en un bucle
+Concatenar con `+` dentro de un bucle crea muchos objetos intermedios. `StringBuilder` es mutable y mucho más eficiente.
+@code
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < 5; i++) {
+    sb.append(i).append(",");
+}
+String res = sb.toString();          // "0,1,2,3,4,"
+String reves = new StringBuilder("hola").reverse().toString();   // "aloh"
+@end
+
+@quiz
+? ¿Qué imprime?
+| String s = "hola";
+| s.toUpperCase();
+| System.out.println(s);
++ `hola`
+- `HOLA`
+- Error de compilación
+- `null`
+= `toUpperCase()` devuelve un `String` nuevo. Como no lo guardas, `s` sigue siendo `"hola"`.
+? ¿Qué devuelve `"abcdef".substring(1, 3)`?
+- `abc`
+- `abcd`
++ `bc`
+- `bcd`
+= El primer índice se incluye y el segundo no: posiciones 1 y 2, o sea `"bc"`.
+? Quieres saber si dos `String` tienen el mismo texto. ¿Qué usas?
+- `==`
+- `=`
++ `.equals()`
+- `.same()`
+= `==` compara referencias (si es el mismo objeto). `.equals()` compara el contenido.
+@end
+
+@task
+Pide una frase y muestra cuántas vocales tiene y la frase al revés.
+@hint
+Recorre la frase con `charAt(i)`. Para saber si es vocal puedes usar `"aeiou".indexOf(c) >= 0`. Para invertir, `StringBuilder` ya trae `reverse()`.
+@solution
+import java.util.Scanner;
+
+public class Frase {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Frase: ");
+        String frase = sc.nextLine().toLowerCase();
+        int vocales = 0;
+        for (int i = 0; i < frase.length(); i++) {
+            char c = frase.charAt(i);
+            if ("aeiou".indexOf(c) >= 0) vocales++;
+        }
+        String reves = new StringBuilder(frase).reverse().toString();
+        System.out.println("Vocales: " + vocales);
+        System.out.println("Al revés: " + reves);
+    }
+}
+@end
+
+@lesson m2-3 | Métodos | 14
+Un método es un bloque de código con nombre que puedes llamar las veces que quieras. Evita repetir código y hace que cada trozo haga **una sola cosa**.
+@code Utilidades.java
+public class Utilidades {
+    static int suma(int a, int b) {
+        return a + b;
+    }
+
+    static void saludar(String nombre) {
+        System.out.println("Hola " + nombre);
+    }
+
+    static boolean esPar(int n) {
+        return n % 2 == 0;
+    }
+
+    public static void main(String[] args) {
+        saludar("Ana");
+        int r = suma(3, 4);
+        System.out.println(esPar(r));
+    }
+}
+@out
+Hola Ana
+false
+@end
+@list
+- El **tipo de retorno** va antes del nombre. `void` significa que no devuelve nada.
+- Los **parámetros** son variables locales del método, con su tipo.
+- `return` devuelve un valor y termina el método. Todos los caminos de un método no `void` deben acabar en `return`.
+@end
+@h Sobrecarga
+Varios métodos pueden llamarse igual si cambian los **parámetros** (número o tipos). Cambiar solo el tipo de retorno no vale.
+@code
+static int mayor(int a, int b)       { return a > b ? a : b; }
+static double mayor(double a, double b) { return a > b ? a : b; }
+static int mayor(int a, int b, int c)   { return mayor(mayor(a, b), c); }
+@end
+@h Paso de parámetros
+Java **siempre pasa por valor**. Con primitivos se copia el valor. Con objetos y arrays se copia la *referencia*: el método puede modificar el contenido del objeto, pero no hacer que tu variable apunte a otro.
+@code
+static void duplica(int x)        { x = x * 2; }
+static void duplicaTodo(int[] v)  { for (int i = 0; i < v.length; i++) v[i] *= 2; }
+
+int n = 5;
+duplica(n);                  // n sigue valiendo 5
+int[] datos = {1, 2, 3};
+duplicaTodo(datos);          // datos ahora es {2, 4, 6}
+@end
+@tip
+Una variable declarada dentro de un bloque `{ }` solo existe dentro de él. Es su **ámbito**: por eso dos métodos pueden tener cada uno su propia `i`.
+@end
+
+@quiz
+? Tras ejecutar este código, ¿cuánto vale `n`?
+| static void duplica(int x) { x = x * 2; }
+| int n = 5;
+| duplica(n);
+- 10
++ 5
+- 0
+- Error
+= `x` es una copia de `n`. Cambiarla dentro del método no afecta a la variable original.
+? ¿Cuál de estas parejas es una sobrecarga válida?
+- `int f(int a)` y `double f(int a)`
++ `int f(int a)` y `int f(int a, int b)`
+- `int f(int a)` y `int g(int a)`
+- `void f()` y `void f()`
+= Para sobrecargar hay que cambiar la lista de parámetros. Solo cambiar el retorno provoca error de compilación.
+? ¿Por qué `duplicaTodo(datos)` sí modifica el array original?
+- Porque los arrays se pasan por referencia en Java
++ Porque se copia la referencia, que apunta al mismo array
+- Porque `for` modifica siempre los arrays
+- No lo modifica
+= La copia de la referencia apunta al mismo objeto en memoria. Por eso se ven los cambios, aunque el paso siga siendo por valor.
+@end
+
+@task
+Escribe `static boolean esPrimo(int n)` y úsalo para imprimir los primos de 1 a 50.
+@hint
+Un número `n >= 2` es primo si no es divisible por ningún número entre 2 y su raíz cuadrada. Con `i * i <= n` te ahorras calcularla.
+@solution
+public class Primos {
+    static boolean esPrimo(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        for (int n = 1; n <= 50; n++) {
+            if (esPrimo(n)) System.out.print(n + " ");
+        }
+    }
+}
+@end
+
+@module m3 | Programación orientada a objetos | La parte más importante de la asignatura: clases, herencia, polimorfismo e interfaces.
+
+@lesson m3-1 | Clases y objetos | 15
+Una **clase** es el molde; un **objeto** es cada cosa creada con ese molde. La clase define los **atributos** (los datos) y los **métodos** (lo que sabe hacer). El **constructor** prepara el objeto cuando lo creas con `new`.
+@code Main.java
+class Alumno {
+    String nombre;
+    int edad;
+
+    Alumno(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    void presentarse() {
+        System.out.println("Soy " + nombre + " y tengo " + edad + " años");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Alumno a = new Alumno("Marta", 20);
+        Alumno b = new Alumno("Pablo", 22);
+        a.presentarse();
+        b.presentarse();
+    }
+}
+@out
+Soy Marta y tengo 20 años
+Soy Pablo y tengo 22 años
+@end
+@list
+- `this` es el objeto actual. Aquí distingue el atributo `this.nombre` del parámetro `nombre`.
+- Si no escribes ningún constructor, Java crea uno vacío. En cuanto escribes uno con parámetros, el vacío **desaparece**.
+- Cada objeto tiene sus propios atributos: cambiar `b.edad` no toca a `a`.
+@end
+@h Referencias
+Una variable de tipo clase no contiene el objeto, sino una **referencia** a él. Copiarla no copia el objeto.
+@code
+Alumno x = new Alumno("Eva", 18);
+Alumno y = x;                 // y apunta al MISMO objeto
+y.edad = 30;
+System.out.println(x.edad);   // 30
+
+Alumno z = null;
+z.presentarse();              // NullPointerException
+@end
+@warn
+`NullPointerException` significa que intentas usar un objeto que vale `null`. Es la excepción que más verás: al leer el *stack trace*, busca la primera línea que sea de tu código.
+@end
+
+@quiz
+? ¿Cuánto vale `x.edad` al final?
+| Alumno x = new Alumno("Eva", 18);
+| Alumno y = x;
+| y.edad = 30;
+- 18
++ 30
+- 0
+- Error de compilación
+= `y = x` copia la referencia, no el objeto. Los dos apuntan al mismo `Alumno`.
+? ¿Para qué sirve `this.nombre = nombre;` en un constructor?
+- Para crear una variable nueva
++ Para asignar el parámetro al atributo cuando tienen el mismo nombre
+- Para llamar al constructor del padre
+- Para evitar el uso de `new`
+= Dentro del constructor, `nombre` a secas es el parámetro. `this.nombre` es el atributo del objeto.
+? La clase `Alumno` solo tiene el constructor `Alumno(String, int)`. ¿Compila `new Alumno()`?
+- Sí, Java crea el constructor vacío
++ No, hay que pasar los dos argumentos
+- Sí, con valores `null`
+- Sí, pero lanza una excepción
+= El constructor sin parámetros solo se genera automáticamente si no escribes ningún otro.
+@end
+
+@task
+Crea una clase `Libro` (título, autor, páginas) con constructor y un método `descripcion()` que devuelva un texto. Crea dos libros y muéstralos.
+@hint
+`descripcion()` devuelve un `String`; quien lo llama es el que lo imprime con `System.out.println(...)`.
+@solution
+class Libro {
+    String titulo;
+    String autor;
+    int paginas;
+
+    Libro(String titulo, String autor, int paginas) {
+        this.titulo = titulo;
+        this.autor = autor;
+        this.paginas = paginas;
+    }
+
+    String descripcion() {
+        return titulo + ", de " + autor + " (" + paginas + " págs.)";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Libro l1 = new Libro("El Quijote", "Cervantes", 1200);
+        Libro l2 = new Libro("Rayuela", "Cortázar", 600);
+        System.out.println(l1.descripcion());
+        System.out.println(l2.descripcion());
+    }
+}
+@end
+
+@lesson m3-2 | Encapsulamiento | 12
+Encapsular es **esconder los datos** y permitir cambiarlos solo a través de métodos que controlan que todo siga siendo válido. Los atributos se declaran `private` y se ofrecen métodos `public`.
+@code CuentaBancaria.java
+class CuentaBancaria {
+    private String titular;
+    private double saldo;
+
+    public CuentaBancaria(String titular, double saldoInicial) {
+        this.titular = titular;
+        this.saldo = Math.max(0, saldoInicial);
+    }
+
+    public double getSaldo() { return saldo; }
+    public String getTitular() { return titular; }
+
+    public void ingresar(double cantidad) {
+        if (cantidad > 0) saldo += cantidad;
+    }
+
+    public boolean retirar(double cantidad) {
+        if (cantidad <= 0 || cantidad > saldo) return false;
+        saldo -= cantidad;
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return titular + ": " + saldo + " €";
+    }
+}
+@end
+@code
+CuentaBancaria c = new CuentaBancaria("Ana", 100);
+c.ingresar(50);
+c.retirar(500);                // false: no hay saldo
+System.out.println(c);         // llama a toString()
+// c.saldo = 1000000;          // ERROR: saldo has private access
+@out
+Ana: 150.0 €
+@end
+@h Quién ve qué
+@table
+Modificador | Accesible desde
+`private` | Solo la propia clase
+*(ninguno)* | Clases del mismo paquete
+`protected` | Mismo paquete y subclases
+`public` | Cualquier clase
+@end
+@tip
+No hace falta un `setter` por cada atributo. Si algo no debe cambiar (el titular de una cuenta), no lo ofrezcas. Y los setters deben **validar**.
+@end
+
+@quiz
+? ¿Para qué se declaran `private` los atributos?
+- Para que el programa ocupe menos memoria
++ Para que solo se puedan cambiar a través de métodos que validan los datos
+- Para que sean constantes
+- Es obligatorio en Java
+= Si `saldo` fuera público, cualquiera podría poner un valor negativo. Con métodos controlas las reglas.
+? ¿Qué imprime `System.out.println(objeto)` si la clase **no** define `toString()`?
+- El contenido de todos los atributos
+- Nada
++ Algo como `Alumno@1b6d3586`
+- Error de compilación
+= Se usa el `toString()` heredado de `Object`, que muestra el nombre de la clase y un código.
+? Un atributo `protected` es accesible desde...
+- Solo la propia clase
+- Cualquier clase
++ El mismo paquete y las subclases
+- Solo las subclases
+= `protected` abre el acceso a las subclases (aunque estén en otro paquete) y al propio paquete.
+@end
+
+@task
+Añade a `CuentaBancaria` un método `transferir(CuentaBancaria destino, double cantidad)` que devuelva `true` si ha podido hacerlo.
+@hint
+Reutiliza `retirar` e `ingresar`: si retirar devuelve `true`, entonces ingresa en el destino.
+@solution
+public boolean transferir(CuentaBancaria destino, double cantidad) {
+    if (retirar(cantidad)) {
+        destino.ingresar(cantidad);
+        return true;
+    }
+    return false;
+}
+@end
+
+@lesson m3-3 | static y final | 8
+Lo `static` pertenece a **la clase**, no a cada objeto: existe una sola copia compartida.
+@code Contador.java
+class Contador {
+    static int total = 0;        // compartido por TODOS los objetos
+    int id;
+
+    Contador() {
+        total++;
+        id = total;
+    }
+
+    static int getTotal() {
+        return total;
+    }
+}
+@end
+@code
+new Contador();
+new Contador();
+new Contador();
+System.out.println(Contador.getTotal());   // 3: se llama con el nombre de la clase
+@out
+3
+@end
+@list
+- `Math.max`, `Integer.parseInt` o `Arrays.sort` son métodos `static`: no necesitas crear ningún objeto.
+- `main` es `static` porque la JVM lo llama antes de que exista ningún objeto.
+- Un método `static` **no puede** usar `this` ni atributos de instancia.
+@end
+@h final
+`final` en una variable la convierte en constante. En un método impide que se sobrescriba, y en una clase impide que se herede (como `String`).
+@code
+public static final double IVA = 0.21;
+
+final int[] v = {1, 2};
+v[0] = 99;              // permitido: cambia el contenido
+// v = new int[3];      // ERROR: no se puede reasignar la referencia
+@end
+
+@quiz
+? Creas tres objetos `Contador`. ¿Cuánto vale `Contador.total`?
+- 0
+- 1
++ 3
+- Depende del objeto
+= Es un atributo `static`: hay una sola copia compartida y los tres constructores la incrementan.
+? ¿Por qué `main` es `static`?
+- Por convención estética
++ Porque la JVM debe poder llamarlo sin crear antes un objeto
+- Porque solo hay un `main` por programa
+- Porque usa `String[]`
+= Al arrancar no existe ningún objeto, así que el punto de entrada tiene que pertenecer a la clase.
+? ¿Qué error produce esto?
+| class A {
+|     int x = 5;
+|     static void f() { System.out.println(x); }
+| }
+- Ninguno
++ `non-static variable x cannot be referenced from a static context`
+- `NullPointerException`
+- `StackOverflowError`
+= Un método `static` no pertenece a ningún objeto, así que no sabe de qué objeto sería `x`.
+@end
+
+@task
+Crea una clase `Pedido` con un identificador que se asigne solo y sea consecutivo (1, 2, 3...) y un cliente. Añade `toString()`.
+@hint
+Necesitas un atributo `static` que recuerde el siguiente id libre y un atributo `id` normal para cada pedido.
+@solution
+class Pedido {
+    private static int siguienteId = 1;
+    private final int id;
+    private final String cliente;
+
+    Pedido(String cliente) {
+        this.id = siguienteId++;
+        this.cliente = cliente;
+    }
+
+    @Override
+    public String toString() {
+        return "Pedido #" + id + " de " + cliente;
+    }
+}
+@end
+
+@lesson m3-4 | Herencia | 14
+Una clase puede **heredar** de otra con `extends`: recibe sus atributos y métodos y añade o cambia los suyos. Úsala cuando puedas decir "X **es un** Y" (un Jefe *es un* Empleado).
+@code Empleados.java
+class Empleado {
+    protected String nombre;
+    protected double salarioBase;
+
+    Empleado(String nombre, double salarioBase) {
+        this.nombre = nombre;
+        this.salarioBase = salarioBase;
+    }
+
+    double calcularSueldo() {
+        return salarioBase;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " cobra " + calcularSueldo();
+    }
+}
+
+class Jefe extends Empleado {
+    private double plus;
+
+    Jefe(String nombre, double salarioBase, double plus) {
+        super(nombre, salarioBase);       // siempre la primera línea
+        this.plus = plus;
+    }
+
+    @Override
+    double calcularSueldo() {
+        return super.calcularSueldo() + plus;
+    }
+}
+@end
+@list
+- `super(...)` llama al constructor del padre y debe ser la **primera línea** del constructor del hijo.
+- `super.metodo()` ejecuta la versión del padre dentro de la versión sobrescrita.
+- `@Override` no es obligatorio, pero hace que el compilador avise si te equivocas al escribir la firma. Úsalo siempre.
+- Una clase solo puede heredar de **una** clase. Todas heredan de `Object`.
+@end
+@warn
+Si el padre no tiene constructor sin parámetros y el hijo no llama a `super(...)`, el compilador se queja: `constructor Empleado in class Empleado cannot be applied to given types`.
+@end
+
+@quiz
+? ¿Cuántas clases puede extender una clase en Java?
+- Ninguna
++ Una
+- Dos
+- Todas las que quiera
+= Java solo admite herencia simple de clases. Para "heredar" varias capacidades se usan interfaces.
+? ¿Qué debe cumplirse al escribir el constructor de `Jefe`?
+- Nada especial
+- Debe llamarse igual que el del padre
++ Debe llamar a `super(...)` como primera línea, salvo que el padre tenga constructor sin parámetros
+- Debe ser `private`
+= Primero se construye la parte del padre; por eso la llamada a `super(...)` va antes de todo lo demás.
+? ¿Para qué sirve `@Override`?
+- Para que el método se ejecute más rápido
+- Para ocultar el método del padre
++ Para que el compilador compruebe que realmente estás sobrescribiendo un método
+- Para hacer el método `static`
+= Si escribes mal el nombre o los parámetros, sin `@Override` crearías un método nuevo sin darte cuenta.
+@end
+
+@task
+Crea una clase `Animal` con un nombre y un método `hacerSonido()`. Crea `Perro` y `Gato` que lo sobrescriban.
+@hint
+El constructor de `Animal` recibe el nombre; los hijos lo reciben igual y se lo pasan con `super(nombre)`.
+@solution
+class Animal {
+    protected String nombre;
+
+    Animal(String nombre) { this.nombre = nombre; }
+
+    void hacerSonido() { System.out.println(nombre + " hace un sonido"); }
+}
+
+class Perro extends Animal {
+    Perro(String nombre) { super(nombre); }
+
+    @Override
+    void hacerSonido() { System.out.println(nombre + ": ¡Guau!"); }
+}
+
+class Gato extends Animal {
+    Gato(String nombre) { super(nombre); }
+
+    @Override
+    void hacerSonido() { System.out.println(nombre + ": ¡Miau!"); }
+}
+@end
+
+@lesson m3-5 | Polimorfismo y clases abstractas | 14
+**Polimorfismo**: una variable del tipo del padre puede apuntar a un objeto de cualquier hijo, y al llamar a un método se ejecuta **la versión del objeto real**, no la del tipo de la variable. Una clase `abstract` es un padre que no se puede instanciar y que puede obligar a los hijos a implementar métodos.
+@code Main.java
+abstract class Figura {
+    abstract double area();                  // sin cuerpo: los hijos deben implementarlo
+
+    void describir() {
+        System.out.println("Área: " + area());
+    }
+}
+
+class Circulo extends Figura {
+    double r;
+    Circulo(double r) { this.r = r; }
+    double area() { return Math.PI * r * r; }
+}
+
+class Rectangulo extends Figura {
+    double base, altura;
+    Rectangulo(double base, double altura) { this.base = base; this.altura = altura; }
+    double area() { return base * altura; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Figura[] figuras = { new Circulo(1), new Rectangulo(2, 3) };
+        for (Figura f : figuras) {
+            f.describir();                   // cada una usa SU area()
+        }
+    }
+}
+@out
+Área: 3.141592653589793
+Área: 6.0
+@end
+@tip
+Esta es la gran ventaja: el bucle trabaja con `Figura` y no sabe ni le importa qué figuras concretas hay. Si mañana añades `Triangulo`, el bucle no cambia.
+@end
+@h instanceof
+Si necesitas saber qué hay realmente dentro, usa `instanceof`. Desde Java 16 puedes declarar la variable en la misma comprobación.
+@code
+if (f instanceof Circulo c) {
+    System.out.println("Radio: " + c.r);
+}
+@end
+@warn
+`new Figura()` da error: `Figura is abstract; cannot be instantiated`. Y una subclase que no implemente todos los métodos abstractos también tiene que ser `abstract`.
+@end
+
+@quiz
+? ¿Qué se ejecuta aquí?
+| Figura f = new Circulo(1);
+| f.describir();
+- El `area()` de `Figura`, que es abstracto
++ El `area()` de `Circulo`, porque el objeto real es un círculo
+- Da error de compilación
+- Depende del orden de las clases
+= El método que se ejecuta lo decide el tipo del objeto en tiempo de ejecución. Es la esencia del polimorfismo.
+? ¿Qué pasa con `Figura f = new Figura();`?
+- Compila y `f` vale `null`
++ Error de compilación: la clase es abstracta
+- Lanza excepción al ejecutar
+- Compila si añades un constructor
+= Una clase abstracta es una plantilla incompleta y no se puede instanciar.
+? Un método `abstract` ¿qué tiene?
+- Un cuerpo vacío `{}`
++ Solo la firma, sin cuerpo y terminada en `;`
+- Un `return null`
+- El modificador `static`
+= No tiene implementación: son las subclases quienes la proporcionan.
+@end
+
+@task
+Añade la clase `Triangulo` (base y altura) y calcula el área total de todas las figuras del array.
+@hint
+Área del triángulo: base × altura / 2. Para el total, suma `f.area()` en un bucle `for-each` sobre `Figura[]`.
+@solution
+class Triangulo extends Figura {
+    double base, altura;
+    Triangulo(double base, double altura) { this.base = base; this.altura = altura; }
+    double area() { return base * altura / 2; }
+}
+
+// en main:
+Figura[] figuras = { new Circulo(1), new Rectangulo(2, 3), new Triangulo(4, 5) };
+double total = 0;
+for (Figura f : figuras) total += f.area();
+System.out.println("Área total: " + total);
+@end
+
+@lesson m3-6 | Interfaces | 12
+Una **interfaz** es un contrato: dice *qué* métodos hay que tener, sin decir *cómo*. Una clase puede implementar **varias**.
+@code Pato.java
+interface Volador {
+    void volar();
+    default void aterrizar() {
+        System.out.println("Aterrizando");
+    }
+}
+
+interface Nadador {
+    void nadar();
+}
+
+class Pato implements Volador, Nadador {
+    public void volar() { System.out.println("El pato vuela"); }
+    public void nadar() { System.out.println("El pato nada"); }
+}
+@end
+@list
+- Los métodos de una interfaz son `public` y abstractos por defecto. Al implementarlos hay que escribir `public`.
+- Con `default` puedes dar una implementación de partida.
+- Puedes declarar variables del tipo de la interfaz: `Volador v = new Pato();`.
+@end
+@table
+ | Clase abstracta | Interfaz
+Atributos de instancia | Sí | No (solo constantes)
+Herencia múltiple | No | Sí
+Constructor | Sí | No
+Úsala para | Código común entre clases relacionadas ("es un") | Una capacidad que pueden tener clases muy distintas
+@end
+@h Comparable: ordenar tus objetos
+La interfaz estándar `Comparable` es la que usa Java para saber cómo ordenar. Devuelve negativo, cero o positivo.
+@code Alumno.java
+class Alumno implements Comparable<Alumno> {
+    String nombre;
+    double nota;
+
+    Alumno(String nombre, double nota) {
+        this.nombre = nombre;
+        this.nota = nota;
+    }
+
+    @Override
+    public int compareTo(Alumno otro) {
+        return Double.compare(this.nota, otro.nota);   // de menor a mayor nota
+    }
+}
+@end
+
+@quiz
+? ¿Cuántas interfaces puede implementar una clase?
+- Solo una
+- Dos como máximo
++ Todas las que quiera
+- Ninguna
+= Es la forma que tiene Java de tener herencia múltiple de comportamiento.
+? ¿Qué error da esto?
+| interface Volador { void volar(); }
+| class Avion implements Volador { }
+- Ninguno
++ `Avion is not abstract and does not override abstract method volar()`
+- `NullPointerException`
+- `Volador cannot be instantiated`
+= Al implementar una interfaz tienes que escribir todos sus métodos abstractos, o declarar la clase `abstract`.
+? ¿Qué debe devolver `compareTo` si el objeto actual es "menor" que el otro?
++ Un número negativo
+- `false`
+- Cero
+- Un número positivo
+= Negativo = va antes; cero = iguales; positivo = va después.
+@end
+
+@task
+Crea la interfaz `Pagable` con `double calcularPago()`. Impleméntala en `Asalariado` (sueldo mensual) y `Autonomo` (horas × precio por hora). Suma los pagos de un array de `Pagable`.
+@hint
+Un array de tipo `Pagable[]` puede guardar objetos de las dos clases. Recórrelo y suma `p.calcularPago()`.
+@solution
+interface Pagable {
+    double calcularPago();
+}
+
+class Asalariado implements Pagable {
+    private double sueldoMensual;
+    Asalariado(double sueldoMensual) { this.sueldoMensual = sueldoMensual; }
+    public double calcularPago() { return sueldoMensual; }
+}
+
+class Autonomo implements Pagable {
+    private double horas, precioHora;
+    Autonomo(double horas, double precioHora) {
+        this.horas = horas;
+        this.precioHora = precioHora;
+    }
+    public double calcularPago() { return horas * precioHora; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Pagable[] equipo = { new Asalariado(1800), new Autonomo(80, 25) };
+        double total = 0;
+        for (Pagable p : equipo) total += p.calcularPago();
+        System.out.println("Total: " + total);
+    }
+}
+@end

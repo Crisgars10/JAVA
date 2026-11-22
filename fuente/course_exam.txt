@@ -1,0 +1,1638 @@
+@module m6 | Repaso para tu examen | Tu plan de estudio, tus errores explicados y el examen de entrenamiento resuelto.
+
+@lesson m6-1 | Tu examen y tu horario de estudio | 10
+Tienes el *Examen de entrenamiento* de tu profe, y eso es una suerte: te dice casi exactamente cómo será el examen. Tiene cuatro partes y las dos últimas valen más de la mitad de la nota.
+@table
+Parte | Puntos | Qué mide | Dónde se practica aquí
+1. Preguntas de teoría | 1 | Sobrescribir y sobrecargar, `static`, vida de los objetos, paso por valor | [Lección 4](#m6-4)
+2. Tirar dados | 3 | Bucles, `Random` y dividir en métodos | [Lección 5](#m6-5)
+3. Coches en alquiler | 3 | Bucles anidados con máximos, mínimos y contadores | [Lección 3](#m6-3) y [lección 6](#m6-6)
+4. Clase Vehículo | 3 | Clase con enum, fecha, método `static` | [Lección 7](#m6-7) y [lección 8](#m6-8)
+@end
+@h Cómo vamos a hacerlo si partes de cero
+Este curso está pensado para que **no te falte base**. Funciona en dos carriles a la vez:
+@list
+- **Carril base** (módulos *Empezar*, *Fundamentos*, *Estructuras* y *POO*): enseñan Java desde cero, en orden, con ejemplos que puedes ejecutar.
+- **Carril examen** (este módulo): usa el examen de entrenamiento de tu profe y tus propios ejercicios para que practiques justo lo que te van a pedir.
+@end
+Cada día alternas los dos: primero aprendes una pieza (por ejemplo, los bucles) y justo después la usas en un ejercicio del examen. Así lo que aprendes se queda, porque lo aplicas el mismo día.
+@h Cómo estás de verdad
+He compilado y ejecutado todo lo que me pasaste en tus carpetas. Aunque sientas que no sabes nada, **ya has escrito** bucles, condicionales, `Random`, arrays y clases con constructores, y bastante de eso funciona. Lo que falla se repite, y por eso se arregla pronto:
+@list
+- **Llaves que faltan** en un `if/else` (la segunda línea se ejecuta siempre).
+- **Paréntesis que faltan** en una fórmula (`/2*a` no es `/(2*a)`).
+- **Mezclar `int` con decimales** (un `int` que acumula notas con decimales las trunca).
+- **Constructores que no guardan nada** porque asignan al parámetro y no al atributo.
+- **Ejercicios a medias**: la mayor parte de lo que está en rojo en Eclipse es código que no llegaste a terminar.
+@end
+@h Tu horario de estudio
+Tu examen es el **viernes 27**, así que tienes 8 días. Los 6 primeros son para aprender y practicar, el miércoles es el simulacro y el jueves es de repaso suave. Cuenta unas **3 horas al día** (2,5 el viernes, y 1 hora hoy). Con ejercicios, una lección dura entre 30 y 45 minutos, no los 10 o 15 que marca la lección.
+@table
+Día | Aprender (carril base) | Practicar (carril examen) | Al terminar el día debes saber
+Jue 19 (hoy, 1 h) | [Qué es Java](#m0-1), [Tu primer programa](#m0-2), [Variables](#m1-1), [Operadores](#m1-2) | Escribir en Eclipse un programa que lea dos números y los sume | Declarar variables, hacer operaciones y mostrar un resultado
+Vie 20 (2,5 h) | [Teclado](#m1-3), [Condicionales](#m1-4), [Bucles](#m1-5) | [Las 8 ideas](#m6-e1) y [Cómo empezar un ejercicio](#m6-e2) | Leer datos, usar `if` y repetir con `for` y `while`
+Sáb 21 (3 h) | [Métodos](#m2-3) | [Plantillas de bucles](#m6-3) y [parte 2: dados](#m6-5) | Dividir un programa en métodos y usar un contador o una suma
+Dom 22 (3 h) | [Arrays](#m2-1) | [Parte 3: coches](#m6-6) y [arrays y matrices](#m6-9) | Recorrer un array, buscar el mayor y usar bucles anidados
+Lun 23 (3 h) | [Clases y objetos](#m3-1), [Encapsulamiento](#m3-2), [static y final](#m3-3) | [Parte 4: Vehículo](#m6-7) | Escribir una clase con atributos, constructor, getters y `toString`
+Mar 24 (3 h) | [Herencia](#m3-4), [Polimorfismo](#m3-5) (lo básico) | [Clases bien hechas](#m6-8) y [parte 1: teoría](#m6-4) | Explicar con tus palabras sobrescritura, `static` y paso por valor
+Mié 25 (3 h) | Nada nuevo | [Tus errores](#m6-2) (arréglalos en Eclipse) y el [simulacro](#m6-10) con cronómetro | Hacer un examen completo en 2 horas
+Jue 26 (1,5 h) | Nada nuevo | Repasa **solo tus errores** del simulacro y las [plantillas](#m6-3). Rehaz la parte que peor te salió | Llegar tranquilo: no estudies hasta tarde
+Vie 27 (examen) | - | 15 min: relee tu libreta de errores y las [8 ideas](#m6-e1) | Llaves, paréntesis, `this`, dónde se inicializa cada variable
+@end
+@h Cómo es cada sesión
+@steps
+- Calentar (10 min) :: Rehaz, sin mirar, un ejercicio del día anterior. Si te sale, bien. Si no, ya sabes qué repasar. Repetir lo de ayer es lo que más rinde para recordar.
+- Aprender (40-60 min) :: Lee la lección **tecleando** el código en Eclipse, sin copiar y pegar. Ejecútalo y cambia algo para ver qué pasa.
+- Test y ejercicio (40-60 min) :: Contesta el test y haz el ejercicio antes de mirar la pista o la solución. Equivocarte aquí es buena señal.
+- Cerrar (10 min) :: Apunta en una libreta **los errores del día** (por ejemplo: "me olvidé las llaves"). Esa libreta es lo único que leerás la víspera.
+@end
+@warn
+Si un día no llegas, no lo recuperes a costa de dormir: recorta. El orden de prioridad de prioridad es: bucles ([plantillas](#m6-3)), **dados**, **coches**, **Vehículo** y, al final, la teoría. Las partes 2, 3 y 4 valen 9 de los 10 puntos. Si dudas entre repasar teoría o practicar una parte con código, practica código.
+@end
+@tip
+Pregunta a tu profe si el examen es **en papel o en el ordenador**. Si es en papel, haz al menos una vez el simulacro a mano: sin Eclipse que te subraye los fallos, es otro examen.
+@end
+
+@lesson m6-e1 | Las 8 ideas que explican casi todos tus errores | 20
+Antes de mirar tus ejercicios, necesitas entender 8 ideas. Si las tienes claras, ya no tienes que memorizar nada: sabrás **por qué** el código hace lo que hace. Cada idea tiene una imagen mental, un ejemplo y la forma de no equivocarte.
+@h 1. Una variable es una caja con etiqueta
+`int edad = 15;` significa: "crea una caja que solo admite enteros, ponle la etiqueta `edad` y mete dentro un 15". Después, `edad = 16;` **cambia lo que hay dentro** (no crea otra caja). Y `edad = edad + 1;` se lee de derecha a izquierda: coge lo que hay en la caja, súmale 1 y vuelve a guardarlo.
+@sh
+> int edad = 15;      caja [edad]: 15
+> edad = 16;          caja [edad]: 16
+> edad = edad + 1;    caja [edad]: 17
+@end
+@tip
+El `=` de Java **no es una igualdad de mates**. Es una orden: "guarda lo de la derecha en la caja de la izquierda". Para preguntar si dos cosas son iguales se usa `==`.
+@end
+@h 2. Las llaves { } agrupan; sin ellas solo vale UNA línea
+Un `if` sin llaves solo controla **la línea siguiente**. Las demás se ejecutan siempre, aunque estén sangradas. Java no lee la sangría: eso es solo para que lo vean los humanos.
+@code Llaves.java
+public class Llaves {
+    public static void main(String[] args) {
+        int n = 3;
+        if (n > 10)
+            System.out.println("n es grande");
+            System.out.println("esto sale SIEMPRE");
+    }
+}
+@out
+esto sale SIEMPRE
+@end
+Aquí `n` vale 3, así que el `if` es falso. Pero la segunda línea no pertenece al `if`, y se imprime igual. **Truco:** pon llaves siempre, aunque sea una sola línea. Así tu `Ejer8` no habría fallado.
+@h 3. Las operaciones tienen prioridad; los paréntesis mandan
+Multiplicar y dividir tienen la **misma** prioridad y se hacen de izquierda a derecha. Si quieres que algo se haga antes, ponlo entre paréntesis.
+@code
+// La fórmula de la ecuación cuadrática: (-b + raíz) / (2 * a)
+// Con a = 2, b = -6 y raíz = 2:
+//   MAL:  (-b + raiz) / 2 * a   -> 8 / 2 * 2 = 8
+//   BIEN: (-b + raiz) / (2 * a) -> 8 / 4     = 2
+@end
+@h 4. Los enteros no tienen decimales
+Si divides dos `int`, Java da un `int` y **tira los decimales**. Si guardas un decimal en un `int`, también se pierde la parte decimal, y **sin avisarte**. Si algún valor es decimal, usa `double` o `float`.
+@h 5. == compara si es el mismo objeto; equals compara el contenido
+Con los números, `==` va bien. Con los objetos (`String`, `Punto`, `Libro`...), `==` pregunta: "¿son **exactamente el mismo** objeto en memoria?". Dos objetos distintos con el mismo contenido dan `false`. Para comparar el contenido se usa `equals`.
+@code ErroresTipicos.java
+public class ErroresTipicos {
+    public static void main(String[] args) {
+        System.out.println(8 / 2 * 2);          // izquierda a derecha: (8/2)*2
+        System.out.println(8 / (2 * 2));        // con paréntesis
+        System.out.println(7 / 2);              // enteros: sin decimales
+        System.out.println(7 / 2.0);            // con un decimal: salen decimales
+        int suma = 0;
+        suma += 7.5;                            // int no guarda decimales
+        System.out.println(suma);
+        String a = new String("hola");
+        String b = new String("hola");
+        System.out.println(a == b);             // objetos distintos
+        System.out.println(a.equals(b));        // mismo contenido
+    }
+}
+@out
+8
+2
+3
+3.5
+7
+false
+true
+@end
+@h 6. Parámetro y atributo con el mismo nombre: usa this
+Un objeto tiene **atributos** (sus datos). Un constructor recibe **parámetros**. Si tienen el mismo nombre, dentro del constructor `nombre` es el parámetro (la copia temporal). El atributo se escribe `this.nombre`: "el nombre **de este objeto**". Si te olvidas del `this`, el atributo no se guarda y se queda vacío (`null`). Es lo que le pasaba a tu `Hora`.
+@code TestThis.java
+class Persona {
+    String nombre;
+    Persona(String nombre) {
+        nombre = nombre;            // MAL: asigna el parámetro a sí mismo
+    }
+}
+
+class PersonaBien {
+    String nombre;
+    PersonaBien(String nombre) {
+        this.nombre = nombre;       // BIEN: el atributo recibe el parámetro
+    }
+}
+
+public class TestThis {
+    public static void main(String[] args) {
+        System.out.println(new Persona("Ana").nombre);
+        System.out.println(new PersonaBien("Ana").nombre);
+    }
+}
+@out
+null
+Ana
+@end
+@h 7. return termina el método
+En cuanto Java ejecuta un `return`, **sale del método** y no hace nada más. Si lo pones dentro de un bucle, el bucle se corta en la primera vuelta. Úsalo así: dentro del bucle solo si ya sabes la respuesta (por ejemplo, "he encontrado una diferencia: `return false`") y **fuera** del bucle para el resultado final.
+@h 8. Cada variable tiene su sitio: dónde se declara, dónde vive
+Una variable creada **dentro** de un bucle nace y muere en cada vuelta. Una creada **antes** del bucle sobrevive a todas las vueltas. Por eso un contador o una suma se declara antes del bucle, y lo que debe reiniciarse en cada vuelta se declara dentro. Lo verás en la [lección de plantillas](#m6-3).
+@h Mini glosario
+@table
+Palabra | Qué es | Ejemplo
+Clase | El plano para fabricar objetos | `class Libro { ... }`
+Objeto | Una cosa concreta hecha con ese plano | `new Libro("Quijote")`
+Atributo | Un dato que guarda el objeto | `private String titulo;`
+Método | Una acción que sabe hacer el objeto | `getTitulo()`
+Constructor | El método especial que crea el objeto | `Libro(String titulo)`
+Parámetro | Un dato que recibe un método | `(String titulo)`
+Argumento | El valor concreto que le pasas al llamarlo | `new Libro("Quijote")`
+`static` | Pertenece a la clase, no a un objeto concreto | `Math.sqrt(9)`
+`private` | Solo se ve desde dentro de la clase | `private int anio;`
+`enum` | Lista cerrada de valores posibles | `TipoSexo.HOMBRE`
+@end
+
+@quiz
+? ¿Qué se imprime?
+| int n = 3;
+| if (n > 10)
+|     System.out.println("A");
+|     System.out.println("B");
+- Nada
+- A
++ B
+- A y B
+= El `if` solo controla la primera línea (`A`). La segunda no tiene llaves, así que se ejecuta siempre.
+? ¿Cuánto vale `7 / 2` en Java con enteros?
+- 3.5
++ 3
+- 4
+- Da error
+= Entre dos enteros, el resultado es entero y se descartan los decimales. Con `7 / 2.0` sí daría 3.5.
+? Con `String a = new String("hola");` y `String b = new String("hola");`, ¿qué da `a == b`?
+- `true`
++ `false`
+- Error
+- `null`
+= Son dos objetos distintos, aunque digan lo mismo. `a.equals(b)` sí daría `true`.
+? ¿Qué ocurre si en un constructor escribes `edad = edad;` (parámetro y atributo se llaman igual)?
+- Se guarda la edad
++ Nada: el parámetro se asigna a sí mismo y el atributo queda sin tocar
+- No compila
+- Se guarda 0 siempre
+= Hace falta `this.edad = edad;`.
+@end
+
+@task
+Sin ejecutar nada, predice qué imprime cada línea. Después ejecútalo y comprueba. Anota las que hayas fallado, porque son tus puntos débiles.
+@hint
+Piensa en el tipo de cada operación: ¿enteros o decimales? ¿Hay paréntesis? ¿Qué cubre exactamente el `if`?
+@solution Prediccion.java
+public class Prediccion {
+    public static void main(String[] args) {
+        System.out.println(10 / 4);         // 2   (enteros)
+        System.out.println(10 / 4.0);       // 2.5
+        System.out.println(10 - 2 * 3);     // 4   (el * va antes)
+        System.out.println((10 - 2) * 3);   // 24  (paréntesis)
+        int x = 5;
+        x += 2;
+        System.out.println(x);              // 7
+        if (x > 100)
+            System.out.println("grande");
+            System.out.println("pequeño?");  // sale siempre
+    }
+}
+@end
+
+@lesson m6-e2 | Cómo empezar un ejercicio cuando no sabes por dónde | 25
+Si ves un enunciado y te quedas en blanco, **es normal**, y no significa que no sepas Java. Significa que nadie te ha enseñado el paso que viene *antes* de escribir código: leer el enunciado de forma que te diga qué escribir. Es una técnica, y se aprende. Aquí tienes una de 5 pasos que funciona para casi cualquier ejercicio de examen.
+@steps
+- 1. Subrayar :: Lees el enunciado y marcas cuatro tipos de palabras: lo que **entra** (datos que se piden), lo que **sale** (lo que hay que mostrar), lo que **se repite** y lo que **se decide**.
+- 2. Tabla de variables :: Por cada cosa que hay que calcular, apuntas una variable, su tipo y dónde se inicializa, se modifica y se muestra.
+- 3. Esqueleto en español :: Escribes los pasos como comentarios, sin Java, solo con las ideas.
+- 4. Traducir a Java :: Conviertes cada comentario en una o dos líneas de código.
+- 5. Probar con un caso pequeño :: Haces una traza a mano con 2 o 3 datos y compruebas que sale lo que esperas.
+@end
+@h Las palabras mágicas del enunciado
+Los enunciados usan siempre las mismas palabras, y cada una te dice qué estructura de Java necesitas.
+@table
+Si el enunciado dice... | Piensa en... | En Java
+"Pide 5 números", "para cada alumno" (un número conocido) | Un bucle que da una cantidad fija de vueltas | `for (int i = 1; i <= 5; i++)`
+"hasta que escriba Salir", "mientras..." (no sabes cuántas veces) | Un bucle que se repite según una condición | `do { ... } while (...)`
+"valida", "debe estar entre 1 y 4" | Repetir hasta que el dato sea correcto | `do { pedir } while (dato inválido)`
+"cuántos", "cuenta" | Un contador | `int cont = 0;` y `cont++` dentro de un `if`
+"la suma", "el total" | Un acumulador | `int suma = 0;` y `suma += valor`
+"la media" | Suma entre cantidad | `suma / cantidad` (con decimales)
+"el mayor", "la nota más alta" | Un máximo | `if (v > max) max = v;`
+"el menor", "el más barato" | Un mínimo | `if (v < min) min = v;`
+"quién tiene el mayor" | Máximo + guardar el nombre | `if (v > max) { max = v; quien = nombre; }`
+"al azar entre 2 y 4" | Un `Random` | `rnd.nextInt(2, 5)`
+"si... entonces", "más de", "al menos" | Una decisión | `if (...)`
+"crea una clase con..." | Atributos, constructor, métodos | Mira el ejemplo 2
+@end
+@h Ejemplo 1, paso a paso
+**Enunciado:** *Pide la nota de 5 alumnos. Muestra cuántos aprueban (5 o más) y la nota más alta.*
+@h Paso 1: subrayar
+@table
+Tipo | Qué dice el enunciado | Qué significa
+Entra | "la nota de 5 alumnos" | Leer 5 números con `Scanner`
+Sale | "cuántos aprueban" y "la nota más alta" | Dos resultados, que se muestran al final
+Se repite | "5 alumnos" | Un `for` de 5 vueltas
+Se decide | "5 o más" | Un `if (nota >= 5)`
+@end
+@h Paso 2: tabla de variables
+@table
+Resultado | Variable | Se inicializa | Se modifica | Se muestra
+Cuántos aprueban | `int aprobados` | `0`, antes del bucle | `aprobados++` si la nota es 5 o más | Al final
+La nota más alta | `double notaMax` | `-1`, antes del bucle | `if (nota > notaMax) notaMax = nota;` | Al final
+@end
+Fíjate en que cada variable es de **todo el grupo** (no de cada alumno), así que se inicializa **antes** del bucle. La nota de cada alumno sí es de cada vuelta, y se declara dentro.
+@h Paso 3: esqueleto en español
+@code
+// Preparar: aprobados = 0, notaMax = -1
+// Repetir 5 veces:
+//     pedir la nota
+//     si la nota >= 5: aprobados + 1
+//     si la nota > notaMax: notaMax = nota
+// Mostrar aprobados y notaMax
+@end
+@h Pasos 4 y 5: a Java y a probar
+@code Aprobados.java
+import java.util.Scanner;
+
+public class Aprobados {
+    public static void main(String[] args) {
+        final int NUM_ALUMNOS = 5;
+        Scanner sc = new Scanner(System.in);
+        int aprobados = 0;
+        double notaMax = -1;                         // las notas son de 0 a 10
+
+        for (int i = 1; i <= NUM_ALUMNOS; i++) {
+            System.out.print("Nota del alumno " + i + ": ");
+            double nota = sc.nextDouble();
+            if (nota >= 5) aprobados++;
+            if (nota > notaMax) notaMax = nota;
+        }
+
+        System.out.println("Aprobados: " + aprobados);
+        System.out.println("Nota más alta: " + notaMax);
+    }
+}
+@end
+La traza con las notas 4, 7 y 9 (si fueran solo 3 alumnos): `aprobados` va 0 → 0 → 1 → 2 y `notaMax` va -1 → 4 → 7 → 9. Al final salen 2 aprobados y un 9 como máxima. Si tu traza coincide con lo que esperas, el código está bien.
+@h Ejemplo 2: ejercicios de clases
+Para las clases también hay receta. **Los nombres del enunciado suelen ser atributos, y los verbos suelen ser métodos.**
+
+**Enunciado:** *Crea la clase Coche con matrícula y kilómetros. Los kilómetros no pueden ser negativos. Un método `recorrer` suma kilómetros y dice si se pudo. Se puede imprimir.*
+@table
+Del enunciado | Qué es | Qué escribir
+"matrícula" y "kilómetros" | Atributos | `private String matricula;` `private int km;`
+"no pueden ser negativos" | Validación en el constructor y en el setter | `if (km >= 0) this.km = km;`
+"un método recorrer" | Un método que devuelve `boolean` ("dice si se pudo") | `public boolean recorrer(int kmNuevos)`
+"se puede imprimir" | `toString()` | `public String toString()`
+(siempre) | Constructor, getters y setters | Para que el objeto se pueda crear y leer
+@end
+@code TestCoche.java
+class Coche {
+    private String matricula;
+    private int km;
+
+    public Coche(String matricula, int km) {
+        this.matricula = matricula;
+        setKm(km);                          // reutiliza la validación
+    }
+
+    public String getMatricula() { return matricula; }
+    public int getKm() { return km; }
+
+    public void setKm(int km) {
+        if (km >= 0) this.km = km;
+    }
+
+    public boolean recorrer(int kmNuevos) {
+        if (kmNuevos < 0) return false;     // no se puede restar
+        km += kmNuevos;
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return matricula + ": " + km + " km";
+    }
+}
+
+public class TestCoche {
+    public static void main(String[] args) {
+        Coche c = new Coche("1234ABC", 1000);
+        System.out.println(c.recorrer(250));
+        System.out.println(c.recorrer(-5));
+        System.out.println(c);
+    }
+}
+@out
+true
+false
+1234ABC: 1250 km
+@end
+@h Si te bloqueas igualmente
+@list
+- **Empieza por lo que sí sabes.** Pide los datos con `Scanner` y muéstralos tal cual. Ya tienes un programa que compila y puedes ir añadiendo.
+- **Escribe los comentarios antes que el código.** Es el paso 3. Un esqueleto de 6 líneas en español vale ya parte de los puntos, aunque no acabes el código.
+- **Resuelve un caso concreto a mano** con 2 o 3 números. Si sabes hacerlo a mano, sabes qué hace falta: variables para lo que apuntas y un bucle para lo que repites.
+- **Haz primero lo fácil**, aunque sea incompleto, y luego lo difícil. Un ejercicio a medias suma; uno en blanco no.
+- **Compila a menudo.** Cada 5 o 6 líneas, ejecuta. Un error es más fácil de encontrar cuando acabas de escribirlo.
+@end
+@tip
+Cuando uses el chat con Claude para un ejercicio, **no le pidas la solución**: pídele "ayúdame a empezar". Te preguntará qué entra, qué sale y qué se repite, y te guiará por estos mismos pasos.
+@end
+
+@quiz
+? El enunciado dice "se piden notas hasta que se escriba -1". ¿Qué bucle usas?
+- `for` de 10 vueltas
++ `while` o `do-while`, porque no se sabe cuántas veces se repetirá
+- Ninguno, basta con un `if`
+- Un `switch`
+= "Hasta que..." indica que se repite según una condición, no un número fijo de veces. El `for` se usa cuando sabes cuántas vueltas.
+? "Muestra cuántos alumnos tienen más de 8". ¿Qué necesitas?
+- Una suma con `+=`
+- Un máximo con `>`
++ Un contador: `int cont = 0;` antes del bucle y `cont++` dentro de un `if`
+- Un array
+= "Cuántos" siempre es un contador. Se inicializa antes del bucle para no perderlo en cada vuelta.
+? Pides 3 pesos y quieres mostrar el menor. ¿Con qué valor inicializas `menor`?
+- `0`
+- `-1`
++ `Double.MAX_VALUE`, o el primer peso leído
+- `1`
+= Con 0 o -1, ningún peso sería menor y nunca se actualizaría. Un mínimo empieza con un valor enorme.
+? En un enunciado de clases, "el alumno tiene nombre y nota" y "el alumno puede subir su nota". ¿Qué es qué?
+- Todo son atributos
++ "nombre" y "nota" son atributos; "subir su nota" es un método
+- Todo son métodos
+- "nombre" es un método y "nota" un atributo
+= Los nombres (cosas que el objeto *tiene*) son atributos. Los verbos (cosas que el objeto *hace*) son métodos.
+@end
+
+@task
+Aplica los 5 pasos a este ejercicio **antes de escribir nada de Java**: *Pide 6 temperaturas y muestra la mayor, la menor y la media.* Haz la tabla de palabras (qué entra, qué sale, qué se repite), la tabla de variables y el esqueleto en español. Luego pásalo a Java y pruébalo con las temperaturas 10, 15, 5, 8, 20 y -3: debe salir mayor 20, menor -3 y media 9,17.
+@hint
+Hay tres resultados: máximo, mínimo y media. La media necesita una **suma**. Las tres variables son de todo el grupo, así que se inicializan antes del bucle. El máximo empieza en un valor muy pequeño y el mínimo en uno muy grande.
+@solution Temperaturas.java
+import java.util.Scanner;
+
+public class Temperaturas {
+    public static void main(String[] args) {
+        final int NUM_TEMPERATURAS = 6;
+        Scanner sc = new Scanner(System.in);
+        double suma = 0;
+        double mayor = -Double.MAX_VALUE;            // empieza muy pequeño
+        double menor = Double.MAX_VALUE;             // empieza muy grande
+
+        for (int i = 1; i <= NUM_TEMPERATURAS; i++) {
+            System.out.print("Temperatura " + i + ": ");
+            double t = sc.nextDouble();
+            suma += t;
+            if (t > mayor) mayor = t;
+            if (t < menor) menor = t;
+        }
+
+        System.out.println("Mayor: " + mayor);
+        System.out.println("Menor: " + menor);
+        System.out.printf("Media: %.2f%n", suma / NUM_TEMPERATURAS);
+    }
+}
+@end
+
+@lesson m6-2 | Tus ejercicios: qué falla y por qué | 15
+Esto es lo que encontré al compilar y probar cada proyecto. Está ordenado de más a menos urgente. No es una lista de reproches: es el mapa de dónde se te escapan los puntos.
+@h A. No compilan (Eclipse los marca en rojo)
+@table
+Fichero | Qué pasa | Cómo se arregla
+`Ejer12Separacion_entre_horas` | Nombres mal escritos (`entradaHora`, `entradaHorasFin`...) y `resultado = System.out.println(...)`: `println` devuelve `void` | Calcula `minutosInicio = h * 60 + m`, lo mismo para el fin, y resta
+`Punto` | `public static boolean iguales(Punto p1, Punto p2)` no tiene cuerpo | Añade `{ return p1.equals(p2); }`
+`TestPunto` | Llama a `setX`, que no existe | Crea `getX`, `setX`, `getY`, `setY`
+`Vehiculo` (examen) | `geYear`, `getMonth()` no es un número, `getAnio()` no existe y el método no devuelve nada | Mira la [lección 7](#m6-7)
+`Primitiva` | `comparraBoletos`, `combinacion` sin declarar, `boleto[ind]` en vez de `boleto1[ind]` y falta `return iguales;` | Corrige los nombres y devuelve el resultado
+`TestPrimitiva` | `Arrays.toString(bol1, bol2)` no existe | Quieres `Primitiva.compararBoletos(bol1, bol2)`
+`TestMatrices` | El método `mayorFila` está escrito **dentro de `main`** | Sácalo fuera de `main` (lección 9)
+`Sopa` | `buscarHorizontal` no devuelve nada | Lección 9
+@end
+@h B. Compilan, pero el resultado es incorrecto
+Son los más peligrosos, porque Eclipse no te avisa. Los he probado con datos reales.
+@table
+Fichero | Qué pasa | Cómo se arregla
+`Ejer1anidados` | `suma += nota` solo se hace con la primera asignatura. Con Ana (4, 9) y Luis (8, 10) da media 6.0 y debería dar 7.75 | Suma **todas** las notas y divide entre alumnos × asignaturas
+`Ejer3Asignatura` | `int sumaPracticas` con `+=` de decimales: 7.5 + 9.5 da media 8.0 en vez de 8.5. Además `maxNota` usa `<` y `contNotas` nunca cambia | Usa `float` y `>`, y inicializa con el primer valor
+`Ejer8_Numeros_Enteros` | Falta `{ }` en el `else`: con 5 y 3 imprime **dos** líneas, `5+3=8` y `5x3=8` | Pon llaves siempre
+`Ejer9_Ecuacion_cuadratica` | `/2*a` divide entre 2 y **multiplica** por a. Solo funciona si `a` vale 1 | `/ (2 * a)`
+`Ejer9_Ecuacion_cuadraticaV2` | `-b - raiz / (2*a)` no es `(-b - raiz) / (2*a)` | Paréntesis en el numerador
+`Ejer13Adivinar` | Nunca usa `MAX_INTENTOS` (5), el número aleatorio nunca es 100 (`*99`) y el enunciado pide que lo teclee alguien | `Math.random() * 100 + 1`, o leerlo, y añade `&& contintentos < MAX_INTENTOS`
+`Ejer7Sumatorio` | `MAX_NUMERO = 5`, pero el enunciado habla de **20** valores | Cambia la constante
+`Hora` | `new Hora(Hora.CERO)` da `0:0:37`, porque `segundo =` queda fuera del `else`. Con `new Hora(25,0,0)` los atributos quedan `null` y `toString` lanza `NullPointerException`. Comprueba `hora>59` donde debía ir `segundo`. Muestra `5:7:9` y no `05:07:09` (`digito < 0` debería ser `< 10`) | Lección 8
+`Fecha` | Mismo error de formato, y el separador `"\\"` imprime una barra invertida | `String.format("%02d/%02d/%d", ...)`
+`Libro` | El constructor de copia hace `titulo = libro.isbn` y `setAnio` rechaza el año actual (`<` en vez de `<=`) | Lección 8
+`Vectores.compararArrays` | Devuelve **siempre** `false` | Lección 9
+@end
+@h C. Sin terminar
+@list
+- **Vacíos o con trozos sueltos:** `Ejer10Peso`, `Ejer2Calculo_PulsacionesV2`, `Matrices`, `Sopa`, `Primitiva.sortear`, `Fecha` del examen.
+- **Con datos fijos en vez de leer del teclado:** `Ejer15Perfecto` (`num = 6`) y `Ejer12Factorial` (`num = 4`).
+- **Clase `Corredor`:** solo tiene el constructor. Faltan `toString`, `esMayorEdad`, getters, setters y el método que cuenta corredores.
+- **Del examen de entrenamiento:** las preguntas de teoría, la parte 3 (coches) y la parte 4 (`Vehiculo`).
+@end
+@h D. Bien
+`Ejer1Valor_Absoluto`, `Ejer2Calculo_Pulsaciones`, `Ejer3_Calculo_Hipotenusa`, `Ejer4` (las dos versiones), `Ejer5`, `Ejer6_Presupuesto_Hospital`, `Ejer7_Llamada_Telefonica`, `Ejer10_CalculoSemana`, `Ejer11_Area`, `Ejer1Numero_Pares`, `Ejer2_10Numeros`, `Ejer345NumerosImpares`, `Ejer6NotasMinimas`, `Ejer9Caracteres`, `Ejer14Divisores`, `Ejer2_Familia`, `dados`, `Animal`, `Linea`, `TipoSexo` y casi toda `Vectores`.
+@tip
+Tu proyecto `Arrays` está dentro de `.settings/bin`, y hay una carpeta `src` suelta con copias de `Corredor`. Probablemente se movió sin querer al arrastrar en Eclipse. Si algún día "desaparece" un ejercicio, mira ahí.
+@end
+
+@quiz
+? Tu `Ejer8` hace esto con `a = 5` y `b = 3`. ¿Cuántas líneas imprime?
+| if (a > b)
+| {   r = a + b;
+|     System.out.println("suma " + r);
+| }
+| else
+|     r = a * b;
+|     System.out.println("producto " + r);
+- Una: `suma 8`
+- Una: `producto 15`
++ Dos: `suma 8` y `producto 8`
+- Ninguna, no compila
+= Sin llaves, el `else` solo cubre la línea `r = a * b;`. El segundo `println` queda fuera y se ejecuta siempre. Con llaves en todo, no te pasa.
+? ¿Cuánto vale `8 / 2 * 2` en Java?
+- 2
++ 8
+- 4
+- 16
+= `/` y `*` tienen la misma prioridad y se evalúan de izquierda a derecha: `(8 / 2) * 2`. Por eso `/2*a` no equivale a dividir entre `2a`.
+? `Hora` tiene atributos `Integer hora, minuto, segundo` y el constructor hace `minuto = hora = segundo = 0;` con parámetros que se llaman igual. ¿Qué valen los atributos?
+- 0, porque se asigna 0
++ `null`: se ha asignado a los parámetros, no a los atributos
+- Error de compilación
+- Los valores del sistema
+= Dentro del constructor, `hora` a secas es el parámetro. Para el atributo hace falta `this.hora`. Con `Integer` el valor por defecto es `null`; con `int` sería 0.
+? ¿Cuánto vale `suma` al final?
+| int suma = 0;
+| suma += 7.5;
+| suma += 9.5;
+- 17.0
+- 16.0
++ 16
+- Error de compilación
+= `+=` incluye una conversión implícita a `int`: `0 + 7.5` pasa a 7 y `7 + 9.5` pasa a 16. Sin aviso. Si hay decimales, la variable debe ser `float` o `double`.
+@end
+
+@task
+Arregla `Ejer8_Numeros_Enteros` y `Ejer9_Ecuacion_cuadratica` y pruébalos con `5` y `3`, y con las ecuaciones x² − 3x + 2 (soluciones 2 y 1) y 2x² − 6x + 4 (soluciones 2 y 1).
+@hint
+En el primero, llaves en el `if` **y** en el `else`. En el segundo, calcula la raíz en una variable y usa `(-b + raiz) / (2 * a)`.
+@solution
+// Ejer8
+if (numeroentero1 > numeroentero2) {
+    operacion = numeroentero1 + numeroentero2;
+    System.out.println("El resultado es: " + numeroentero1 + "+" + numeroentero2 + "=" + operacion);
+} else {
+    operacion = numeroentero1 * numeroentero2;
+    System.out.println("El resultado es: " + numeroentero1 + "x" + numeroentero2 + "=" + operacion);
+}
+
+// Ejer9
+double raiz = Math.sqrt(d);
+x1 = (-b + raiz) / (2 * a);
+x2 = (-b - raiz) / (2 * a);
+@end
+
+@lesson m6-3 | Plantillas de bucles para el examen | 15
+Casi todos los ejercicios de bucles son la misma receta. Tu profe te la dejó escrita en un comentario de `Ejer1anidados`: *para cada variable de resultado, ¿dónde se inicializa, dónde se modifica y dónde se muestra?* Contestar eso es el 80% del ejercicio.
+@h Primero: cómo se lee un bucle (la traza)
+Cuando un bucle no sale bien, no adivines: **simúlalo con papel**. Se llama *traza*. Haces una tabla con una fila por vuelta y apuntas cuánto vale cada variable. Ejemplo: sumar los números del 1 al 4.
+@code
+int suma = 0;
+for (int i = 1; i <= 4; i++) {
+    suma += i;
+}
+@end
+@table
+Vuelta | `i` | `suma` antes | `suma` después
+1 | 1 | 0 | 1
+2 | 2 | 1 | 3
+3 | 3 | 3 | 6
+4 | 4 | 6 | 10
+@end
+Después de la vuelta 4, `i` pasa a 5, `5 <= 4` es falso y el bucle termina. `suma` vale 10. Hazlo siempre con un caso pequeño: en el examen, una traza de dos vueltas te dice si tu código está bien.
+@tip
+Un bucle `for` tiene tres partes: `for (inicio; condición; paso)`. **Inicio**: se hace una vez. **Condición**: se mira antes de cada vuelta, y si es falsa se sale. **Paso**: se hace al final de cada vuelta.
+@end
+@h La receta por tipo de resultado
+@table
+Quiero... | Se inicializa | Se modifica | Se muestra
+Contar | `int cont = 0;` | `if (condición) cont++;` | Al final
+Sumar | `int suma = 0;` | `suma += valor;` | Al final
+Media | (no hace falta) | Se calcula al final con `suma` y `cont` | `if (cont > 0)` para no dividir entre 0
+Máximo | `int max = Integer.MIN_VALUE;` | `if (v > max) max = v;` | Al final
+Mínimo | `int min = Integer.MAX_VALUE;` | `if (v < min) min = v;` | Al final
+**Quién** tiene el máximo | Además `String quien = "";` | `if (v > max) { max = v; quien = nombre; }` | Al final
+@end
+@warn
+Si inicializas el mínimo con `0` y las notas van de 1 a 10, **nunca** se actualiza: ninguna nota es menor que 0. El mínimo empieza con un valor enorme, y el máximo con uno muy pequeño.
+@end
+@h Dónde se inicializa depende del nivel
+Si el resultado es de **todos** los elementos (nota mínima de todos los alumnos), se inicializa **antes** de los bucles. Si es **de cada elemento** (la nota máxima de un alumno), se inicializa **dentro** del bucle externo, antes del interno. Si no, arrastra el valor del alumno anterior.
+
+Esta es tu `Ejer1anidados` con la media arreglada:
+@code NotasAlumnos.java
+import java.util.Scanner;
+
+public class NotasAlumnos {
+    public static void main(String[] args) {
+        final int MAX_ALUMNOS = 2, MAX_ASIGNATURAS = 2;
+        Scanner sc = new Scanner(System.in);
+
+        // GLOBALES: una sola vez, antes de todos los bucles
+        float sumaTodas = 0;
+        float notaMinGlobal = Float.MAX_VALUE;
+        String alumnoNotaMinima = "";
+        int alumnosMayor8 = 0;
+
+        for (int a = 1; a <= MAX_ALUMNOS; a++) {
+            System.out.print("Nombre del alumno " + a + ": ");
+            String nombre = sc.next();
+
+            // POR ALUMNO: se reinician en cada vuelta del bucle externo
+            float max = -1, min = 11;
+
+            for (int s = 1; s <= MAX_ASIGNATURAS; s++) {
+                System.out.print("Nota de la asignatura " + s + ": ");
+                float nota = sc.nextFloat();
+                sumaTodas += nota;
+                if (nota > max) max = nota;
+                if (nota < min) min = nota;
+            }
+
+            if (min < notaMinGlobal) {
+                notaMinGlobal = min;
+                alumnoNotaMinima = nombre;
+            }
+            if (max > 8) alumnosMayor8++;
+            System.out.println(nombre + " -> máx " + max + ", mín " + min);
+        }
+
+        System.out.println("Nota más baja: " + alumnoNotaMinima);
+        System.out.println("Media de todas las notas: " + sumaTodas / (MAX_ALUMNOS * MAX_ASIGNATURAS));
+        System.out.println("Alumnos con alguna nota > 8: " + alumnosMayor8);
+    }
+}
+@end
+@h Otras tres plantillas que caen mucho
+@code
+// 1) Repetir hasta que el usuario diga "Salir"
+String accion;
+do {
+    // ... procesar un elemento ...
+    System.out.print("¿Salir o Seguir? ");
+    accion = sc.next();
+} while (!accion.equalsIgnoreCase("Salir"));
+
+// 2) Validar un dato: repetir mientras sea incorrecto
+int n;
+do {
+    System.out.print("Número entre 5 y 100: ");
+    n = sc.nextInt();
+    if (n < 5 || n > 100) System.out.println("Valor erróneo");
+} while (n < 5 || n > 100);
+
+// 3) Aleatorio entre dos valores. El segundo NO se incluye
+int dado = rnd.nextInt(1, 7);      // 1, 2, 3, 4, 5 o 6
+@end
+
+@quiz
+? Cuentas por cada familia los hijos mayores de 18. ¿Dónde inicializas `int mayores = 0;`?
+- Antes de todos los bucles
++ Dentro del bucle de las familias, antes del bucle de los hijos
+- Dentro del bucle de los hijos
+- No hace falta inicializarlo
+= Es un resultado *por familia*: tiene que volver a 0 en cada familia. Si lo pones fuera, el contador arrastra los hijos de la familia anterior.
+? ¿Qué valores puede dar `rnd.nextInt(2, 5)`?
+- 2, 3, 4 y 5
++ 2, 3 y 4
+- 3 y 4
+- 2 y 5
+= El primer valor se incluye y el segundo no.
+? Para buscar la nota mínima de notas entre 1 y 10, empiezas con `int min = 0;`. ¿Qué pasa?
+- Funciona igual
+- Da error de compilación
++ El mínimo se queda siempre en 0, porque ninguna nota es menor que 0
+- Se queda en 10
+= Un mínimo debe empezar en `Integer.MAX_VALUE`, o con el primer valor leído.
+@end
+
+@task
+Pide 3 alumnos con 4 notas cada uno. Muestra el nombre del alumno con mejor media y esa media con dos decimales.
+@hint
+La suma de notas es **por alumno**: inicialízala dentro del bucle externo. La mejor media y el nombre son **globales**: fuera de los bucles.
+@solution
+import java.util.Scanner;
+
+public class MejorMedia {
+    public static void main(String[] args) {
+        final int ALUMNOS = 3, NOTAS = 4;
+        Scanner sc = new Scanner(System.in);
+        double mejorMedia = -1;
+        String mejorAlumno = "";
+
+        for (int a = 1; a <= ALUMNOS; a++) {
+            System.out.print("Nombre: ");
+            String nombre = sc.next();
+            double suma = 0;                       // por alumno
+            for (int n = 1; n <= NOTAS; n++) {
+                System.out.print("Nota " + n + ": ");
+                suma += sc.nextDouble();
+            }
+            double media = suma / NOTAS;
+            if (media > mejorMedia) {
+                mejorMedia = media;
+                mejorAlumno = nombre;
+            }
+        }
+        System.out.printf("Mejor media: %s con %.2f%n", mejorAlumno, mejorMedia);
+    }
+}
+@end
+
+@lesson m6-4 | Parte 1 del examen: la teoría | 10
+Son cuatro preguntas de un punto en total. Se contestan en tres líneas con un ejemplo. Aquí tienes qué escribir para sacar la nota completa.
+@h a) Diferencia entre sobrescribir y sobrecargar
+**Sobrecargar** (*overload*): varios métodos con el **mismo nombre y distintos parámetros** en una clase. El compilador elige cuál llamar según los argumentos. Cambiar solo el tipo de retorno no vale. Ejemplo tuyo: los constructores `Libro(String titulo)` y `Libro(String isbn, String titulo, TipoGenero genero, int anio)`.
+
+**Sobrescribir** (*override*): una subclase **redefine** un método heredado con **la misma firma**. Se decide en ejecución según el objeto real y se marca con `@Override`. Ejemplo: `toString()` de tu `Animal`, que sustituye al de `Object`.
+@h b) Cuándo te interesa declarar un método static
+Cuando el método **no necesita los datos de un objeto concreto**. Tres casos típicos: utilidades (`Math.sqrt`, `Vectores.getMayor(int[])`), comparaciones entre dos objetos como `Vehiculo.sonIguales(v1, v2)`, y acceso a un atributo compartido como el contador `Corredor.getNumCorredores()`. Se llama con el nombre de la clase y no puede usar `this` ni atributos de instancia.
+@h c) ¿Se pueden eliminar objetos como se crean con new?
+No hay `delete` ni destructores. Java tiene un **recolector de basura** (*garbage collector*) que libera automáticamente los objetos a los que **ya no apunta ninguna referencia**. Para "eliminar" uno, se deja de referenciar: `animal = null;` o se sale de su ámbito. `System.gc()` solo sugiere que se ejecute, no lo garantiza.
+@h d) Paso por valor con objetos
+Java **siempre copia**. Con un primitivo se copia el valor, así que el método no puede cambiar la variable original. Con un objeto se copia la **referencia**: las dos apuntan al **mismo objeto**, y por eso el método sí puede cambiar el estado de ese objeto. Lo que no puede es hacer que *tu* variable apunte a otro objeto.
+@sh
+> main:                         MEMORIA (heap)
+> p  ---------------+
+>                   |
+> cambiaObjeto(Punto q):  +---> [ Punto  x=1  y=1 ]
+> q (copia de p) ---+
+>
+> q.x = 99  cambia el objeto: p lo ve
+> q = new Punto(0,0)  mueve solo la copia q: p sigue igual
+@end
+@code PasoPorValor.java
+class Punto {
+    double x, y;
+    Punto(double x, double y) { this.x = x; this.y = y; }
+}
+
+public class PasoPorValor {
+    static void cambiaNumero(int n)  { n = 99; }
+    static void cambiaObjeto(Punto p) { p.x = 99; }
+    static void reasigna(Punto p)     { p = new Punto(0, 0); }
+
+    public static void main(String[] args) {
+        int n = 5;
+        Punto p = new Punto(1, 1);
+        cambiaNumero(n);
+        System.out.println(n);
+        cambiaObjeto(p);
+        System.out.println(p.x);
+        reasigna(p);
+        System.out.println(p.x);
+    }
+}
+@out
+5
+99.0
+99.0
+@end
+
+@quiz
+? ¿Cuál de estos es un caso de **sobrescritura**?
+- Dos constructores de `Libro` con distintos parámetros
+- `double area(int r)` y `double area(int b, int h)` en la misma clase
++ `Perro` redefine `hacerSonido()` heredado de `Animal`, con la misma firma
+- Un método `static` y otro de instancia con el mismo nombre
+= La sobrescritura exige herencia y firma idéntica. Las otras opciones cambian los parámetros, así que son sobrecarga.
+? ¿Qué garantiza `System.gc()`?
+- Libera ya todos los objetos
+- Elimina el objeto que le indiques
++ Nada: solo sugiere ejecutar el recolector, que decide cuándo
+- Pone a `null` todas las referencias
+= En Java no se liberan los objetos a mano. Se pierde la referencia y el recolector hace el resto.
+? Tras `reasigna(p)` del ejemplo, ¿cuánto vale `p.x`?
+| static void reasigna(Punto p) { p = new Punto(0, 0); }
+- 0.0
++ Lo mismo que antes de llamar al método
+- Da error
+- `null`
+= `p` dentro del método es una copia de la referencia. Hacer `p = new ...` cambia solo la copia, no la variable del que llamó.
+@end
+
+@task
+Contesta por escrito las cuatro preguntas **sin mirar**, con tus palabras y un ejemplo en cada una. Luego compáralas con lo de arriba.
+@hint
+Para cada una piensa un ejemplo de tus propios ejercicios: `Libro`, `Punto`, `Corredor`. Con un ejemplo concreto, el profe ve que lo has entendido.
+@solution text
+a) Sobrecarga: mismo nombre, distintos parámetros, misma clase (Libro(String) y Libro(String, String, ...)).
+   Sobrescritura: la subclase redefine un método heredado con la misma firma (toString, @Override).
+b) static: cuando no depende de un objeto concreto (Math.sqrt, sonIguales(v1, v2), un contador compartido).
+c) No hay delete: lo hace el garbage collector cuando ya no hay referencias (objeto = null).
+d) Se copia la referencia: el método puede modificar el objeto, pero no cambiar a qué objeto apunta mi variable.
+@end
+
+@lesson m6-5 | Parte 2: tirar dados | 12
+**Enunciado.** Se tiran dados hasta que la suma de una fila sea 10. Cada fila tiene entre 2 y 4 tiradas, al azar. Como mucho hay 5 filas. En cuanto una fila suma 10, se deja de insertar filas. *Crea los métodos que veas necesarios.*
+
+Tu `dados.java` **ya hace bien casi todo**: `nextInt(2, 5)` para las tiradas, `nextInt(1, 7)` para el dado, la suma que vuelve a 0 en cada fila y la parada. Lo único que no cumple es la última frase: está todo dentro de `main` y el enunciado pide métodos. Eso son los puntos que se pierden.
+@h Cómo pensarlo
+@steps
+- Un método para un dado :: `static int tirarDado()` devuelve un número del 1 al 6.
+- Un método para una fila :: `static int jugarFila(int numFila)` genera de 2 a 4 tiradas, las imprime y **devuelve la suma**.
+- Un bucle en `main` :: Repite filas mientras `suma != 10 && fila < 5`. Un `do-while`, porque al menos hay una fila.
+- El resultado :: Al salir, comprueba por qué saliste: si la suma es 10, ganaste; si no, se acabaron las filas.
+@end
+@warn
+Declara `suma` **dentro** del método de la fila. Si la dejas fuera, la suma de una fila se arrastra a la siguiente.
+@end
+@code
+static int tirarDado()                    // devuelve de 1 a 6
+static int jugarFila(int numFila)         // imprime la fila y devuelve su suma
+public static void main(String[] args)    // repite filas hasta suma 10 o 5 filas
+@end
+
+@h Qué hace cada parte del código
+@steps
+- `RND.nextInt(1, 7)` :: Un número al azar: el 1 se incluye y el 7 no. Es un dado.
+- `RND.nextInt(2, 5)` :: Entre 2 y 4 tiradas. Mismo criterio: el último valor no entra.
+- `int suma = 0;` dentro de `jugarFila` :: Cada fila empieza de cero. Como la variable nace dentro del método, no puede arrastrar nada de la fila anterior.
+- `suma += dado;` :: Es lo mismo que `suma = suma + dado;`. Va acumulando.
+- `return suma;` :: Entrega el resultado a quien llamó al método. Sin esta línea, `main` no se enteraría.
+- `do { ... } while (...)` :: Hace la vuelta primero y mira la condición después. Es lo que queremos: al menos una fila siempre se juega.
+@end
+@h Una partida, vuelta a vuelta
+@table
+Fila | Tiradas | `suma` | ¿Seguimos? (`suma != 10 && fila < 5`)
+1 | 5, 4, 5 | 14 | Sí: 14 no es 10 y la fila 1 < 5
+2 | 1, 4 | 5 | Sí
+3 | 3, 1, 4, 2 | 10 | **No**: `suma != 10` es falso, se acaba
+@end
+@quiz
+? ¿Qué condición mantiene el juego en marcha en el `do-while`?
+- `suma == 10 || fila == 5`
++ `suma != 10 && fila < 5`
+- `suma != 10 || fila < 5`
+- `suma < 10`
+= Seguimos mientras no hayamos llegado a 10 **y** queden filas. Es la negación de "salir si suma es 10 o se acabaron las filas".
+? Declaras `int suma = 0;` antes del bucle de las filas. ¿Qué pasa?
+- Nada, es lo correcto
++ La suma de una fila se arrastra a la siguiente y salen resultados raros
+- No compila
+- Siempre sale 0
+= Es un resultado **por fila**: necesita volver a 0 en cada fila.
+? ¿Para qué sirve que `jugarFila` **devuelva** la suma, además de imprimirla?
+- Para que sea `static`
++ Para que `main` pueda decidir si hay que parar sin repetir los cálculos
+- Para que no use `Random`
+- No sirve de nada
+= Imprimir muestra la fila; devolver la suma deja que quien llama use el dato. Un buen método tiene una sola responsabilidad.
+@end
+
+@task
+Implementa el juego con métodos. Ejecútalo varias veces: algunas veces ganarás en la fila 1 o 2, y otras llegarás a la fila 5 sin lograrlo.
+@hint
+Si te atascas, empieza por `tirarDado()` y pruébalo imprimiendo 10 dados. Después construye `jugarFila`.
+@solution Dados.java
+import java.util.Random;
+
+public class Dados {
+    private static final Random RND = new Random();
+    private static final int OBJETIVO = 10, MAX_FILAS = 5;
+    private static final int MIN_TIRADAS = 2, MAX_TIRADAS = 4;
+
+    static int tirarDado() {
+        return RND.nextInt(1, 7);                          // 1..6
+    }
+
+    static int jugarFila(int numFila) {
+        int numTiradas = RND.nextInt(MIN_TIRADAS, MAX_TIRADAS + 1);   // 2..4
+        int suma = 0;                                       // por fila
+        System.out.print("Fila " + numFila + ": ");
+        for (int t = 1; t <= numTiradas; t++) {
+            int dado = tirarDado();
+            suma += dado;
+            System.out.print(dado + " ");
+        }
+        System.out.println("= " + suma);
+        return suma;
+    }
+
+    public static void main(String[] args) {
+        int fila = 0, suma;
+        do {
+            fila++;
+            suma = jugarFila(fila);
+        } while (suma != OBJETIVO && fila < MAX_FILAS);
+
+        if (suma == OBJETIVO) System.out.println("¡La fila " + fila + " suma 10! Fin del juego.");
+        else System.out.println("Se acabaron las filas sin llegar a 10.");
+    }
+}
+@end
+
+@lesson m6-6 | Parte 3: coches en alquiler | 15
+**Enunciado.** Se introducen datos hasta que el usuario quiera salir (teclea `Salir` o `Seguir`). Por cada coche: matrícula, precio de alquiler por día, número de clientes y, por cada cliente, kilómetros y días alquilados. Hay que mostrar: los **kilómetros del coche con menos clientes**, la **matrícula del coche con más días alquilados** y las **matrículas de los coches con más de 100 km** entre todos sus clientes.
+
+Es un ejercicio como tu `Ejer1anidados`, con un bucle de coches y otro de clientes. Y no hace falta ningún array: basta con ir actualizando mínimos y máximos al acabar cada coche.
+@h Las variables que necesitas
+@table
+Variable | Nivel | Se inicializa | Se modifica
+`kmCoche`, `diasCoche` | Por coche | Dentro del bucle de coches, antes del de clientes | `+=` en el bucle de clientes
+`minClientes`, `kmMinClientes` | Global | Antes del bucle, con `Integer.MAX_VALUE` y 0 | Al acabar un coche con menos clientes que `minClientes`
+`maxDias`, `matriculaMasDias` | Global | Antes del bucle, con -1 y `""` | Al acabar un coche con más días que `maxDias`
+`matriculasMas100` | Global | Antes del bucle, `""` | `+= matricula + " "` si `kmCoche > 100`
+@end
+@warn
+Para repetir hasta que escriban `Salir`, usa `!accion.equalsIgnoreCase("Salir")`. Con `accion != "Salir"` compararías referencias y **nunca** saldría del bucle.
+@end
+@tip
+El precio por día se pide, pero no se usa en ninguno de los tres resultados. Léelo y sigue adelante. En el examen, lo que no te piden no lo calcules.
+@end
+
+@h Cómo evolucionan las variables con el ejemplo
+Con `1111AAA` (2 clientes: 60 km y 3 días; 70 km y 2 días) y `2222BBB` (1 cliente: 40 km y 9 días):
+@table
+Momento | `kmCoche` | `diasCoche` | `minClientes` | `kmMinClientes` | `maxDias` | `matriculasMas100`
+Antes de empezar | - | - | MAX_VALUE | 0 | -1 | vacío
+Coche 1, cliente 1 | 60 | 3 | | | |
+Coche 1, cliente 2 | 130 | 5 | | | |
+Fin coche 1 | 130 | 5 | **2** | **130** | **5** | `1111AAA `
+Coche 2 (se reinicia a 0), cliente 1 | 40 | 9 | | | |
+Fin coche 2 | 40 | 9 | **1** | **40** | **9** | `1111AAA `
+@end
+Fíjate en que `kmCoche` y `diasCoche` **vuelven a 0 para cada coche**, mientras que las demás variables **guardan el récord** de todos los coches hasta ahora. Esa es la diferencia entre "por coche" y "global".
+@quiz
+? ¿Dónde inicializas `int kmCoche = 0;`?
+- Antes del bucle de coches
++ Dentro del bucle de coches, antes del bucle de clientes
+- Dentro del bucle de clientes
+- Da igual
+= Son los kilómetros **de ese coche**. Si se inicializa fuera, se acumulan los de los coches anteriores.
+? ¿Con qué valor empieza `minClientes` para encontrar el coche con menos clientes?
+- `0`
+- `-1`
++ `Integer.MAX_VALUE`
+- `1`
+= Con 0 nunca habría un coche con menos clientes y no se actualizaría jamás. Empieza con un valor enorme para que el primer coche lo supere.
+? ¿Por qué `while (accion != "Salir")` es incorrecto?
+- Porque `Salir` va con mayúscula
++ Porque `!=` compara referencias y no el texto: hay que usar `equals`
+- Porque falta un `;`
+- Es correcto
+= Con `String` el contenido se compara con `equals` o `equalsIgnoreCase`, nunca con `==` ni `!=`.
+@end
+
+@task
+Implementa los tres resultados. Pruébalo con dos coches: `1111AAA` (2 clientes: 60 km y 3 días, 70 km y 2 días) y `2222BBB` (1 cliente: 40 km y 9 días).
+@hint
+Resultado esperado: km del coche con menos clientes = 40; matrícula con más días = `2222BBB` (9 días contra 5); coches con más de 100 km = `1111AAA` (130 km).
+@solution Alquiler.java
+import java.util.Scanner;
+
+public class Alquiler {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String accion;
+        int minClientes = Integer.MAX_VALUE, kmMinClientes = 0, maxDias = -1;
+        String matriculaMasDias = "", matriculasMas100 = "";
+
+        do {
+            System.out.print("Matrícula: ");
+            String matricula = sc.next();
+            System.out.print("Precio de alquiler por día: ");
+            double precioDia = sc.nextDouble();
+            System.out.print("Número de clientes: ");
+            int numClientes = sc.nextInt();
+
+            int kmCoche = 0, diasCoche = 0;                 // por coche
+            for (int c = 1; c <= numClientes; c++) {
+                System.out.print("  Cliente " + c + " - km realizados: ");
+                kmCoche += sc.nextInt();
+                System.out.print("  Cliente " + c + " - días alquilados: ");
+                diasCoche += sc.nextInt();
+            }
+
+            if (numClientes < minClientes) {                // menos clientes
+                minClientes = numClientes;
+                kmMinClientes = kmCoche;
+            }
+            if (diasCoche > maxDias) {                      // más días
+                maxDias = diasCoche;
+                matriculaMasDias = matricula;
+            }
+            if (kmCoche > 100) matriculasMas100 += matricula + " ";
+
+            System.out.print("¿Salir o Seguir? ");
+            accion = sc.next();
+        } while (!accion.equalsIgnoreCase("Salir"));
+
+        System.out.println("Km del coche con menos clientes: " + kmMinClientes);
+        System.out.println("Matrícula con más días alquilados: " + matriculaMasDias);
+        System.out.println("Coches con más de 100 km: " + (matriculasMas100.isEmpty() ? "ninguno" : matriculasMas100));
+    }
+}
+@end
+
+@lesson m6-7 | Parte 4: la clase Vehículo | 15
+**Enunciado.** Atributos: `matricula` (`String`) y `fechaMatriculacion` (`Fecha`). Métodos: `calcularAntiguedad` (años según la fecha actual), `getEstadoVehiculo` (un enum `NUEVO`, `USADO` o `VIEJO`) y `sonIguales` (método **de clase** que compara dos vehículos por matrícula y fecha). *Crea la clase Fecha y el enum antes de Vehiculo.*
+
+Tu intento tenía buenas ideas, pero se quedó a medias: `Fecha` estaba vacía y el cálculo de antigüedad en días (`años * 365 + meses * 30 ...`) es una aproximación innecesaria, con varios errores de compilación. Con `LocalDate` y una comparación se hace en cuatro líneas.
+@h Tres cosas nuevas en palabras sencillas
+@list
+- **`record`**: una clase abreviada para "paquetes de datos" que no cambian. `record Fecha(int dia, int mes, int anio)` crea gratis el constructor, los métodos para leer (`fecha.anio()`) y `equals`/`toString`.
+- **`enum`**: una lista cerrada de valores. Una variable `EstadoVehiculo` solo puede ser `NUEVO`, `USADO` o `VIEJO`. Es imposible escribir un estado inventado, y te evita errores de texto.
+- **Antigüedad**: la resta de años da un número que puede pasarse en uno. Si hoy es 19/11/2026 y se matriculó el 31/12/2023, 2026 − 2023 = 3, pero aún no ha cumplido los 3 años (le falta el 31/12). Por eso se compara el mes y el día, y si **aún no ha llegado** se resta 1.
+@end
+@h Cómo pensarlo
+@steps
+- Fecha :: Un `record Fecha(int dia, int mes, int anio)`. Te regala constructor, getters (`anio()`) y un `equals` que compara los tres campos.
+- El enum :: `enum EstadoVehiculo { NUEVO, USADO, VIEJO }`. Va **antes** de `Vehiculo`, como dice el enunciado.
+- Antigüedad :: Resta los años. Si este año **aún no ha llegado** el día y mes de la matriculación, resta uno más.
+- Estado :: Llama a `calcularAntiguedad()` y compara con 4 y 10.
+- sonIguales :: Método `static` que recibe dos vehículos y compara matrícula con `equals` y fecha con `equals`.
+@end
+@warn
+El enunciado deja el 4 y el 10 ambiguos: "NUEVO entre 0 y 4", "USADO entre 4 y 10". En mi solución, NUEVO es menos de 4 años y USADO llega hasta 10 (inclusive), porque "VIEJO" es "más de 10". Pon un comentario con tu decisión: el profe valora que lo hayas visto.
+@end
+@code
+record Fecha(int dia, int mes, int anio) { ... }
+enum EstadoVehiculo { NUEVO, USADO, VIEJO }
+class Vehiculo {
+    private String matricula;
+    private Fecha fechaMatriculacion;
+    public int calcularAntiguedad()                   { ... }
+    public EstadoVehiculo getEstadoVehiculo()         { ... }
+    public static boolean sonIguales(Vehiculo a, Vehiculo b) { ... }
+}
+@end
+
+@quiz
+? Un vehículo se matriculó el 31/12/2023. Hoy es 19/11/2026. ¿Qué devuelve `calcularAntiguedad()`?
+- 3
++ 2
+- 4
+- 2.9
+= 2026 − 2023 = 3, pero aún no ha llegado el 31 de diciembre de este año, así que se resta uno: 2 años completos.
+? ¿Qué significa que `sonIguales` sea un "método de clase"?
+- Que es `private`
+- Que pertenece a cada objeto
++ Que es `static` y se llama con el nombre de la clase: `Vehiculo.sonIguales(v1, v2)`
+- Que es abstracto
+= No depende de ningún vehículo en concreto, sino de los dos que recibe como argumentos.
+? ¿Por qué `v1.fechaMatriculacion == v2.fechaMatriculacion` no sirve para comparar fechas?
+- Sí sirve
++ `==` compara referencias (si son el mismo objeto); hay que usar `equals`, que en un `record` compara los campos
+- Porque `Fecha` es un enum
+- Porque las fechas no se pueden comparar
+= Dos `Fecha` con los mismos números son objetos distintos. Con `equals` (generado en el `record`) se comparan los valores.
+@end
+
+@task
+Escribe `Fecha`, el enum y `Vehiculo`, y una clase de prueba con tres vehículos de antigüedad 1, 7 y 15 años, y dos vehículos iguales.
+@hint
+Para crear fechas relativas a hoy: `LocalDate hoy = LocalDate.now();` y `new Fecha(1, 1, hoy.getYear() - 7)`.
+@solution TestVehiculo.java
+import java.time.LocalDate;
+
+record Fecha(int dia, int mes, int anio) {
+    @Override
+    public String toString() {
+        return String.format("%02d/%02d/%d", dia, mes, anio);
+    }
+}
+
+enum EstadoVehiculo { NUEVO, USADO, VIEJO }
+
+class Vehiculo {
+    private String matricula;
+    private Fecha fechaMatriculacion;
+
+    public Vehiculo(String matricula, Fecha fechaMatriculacion) {
+        this.matricula = matricula;
+        this.fechaMatriculacion = fechaMatriculacion;
+    }
+
+    public int calcularAntiguedad() {
+        LocalDate hoy = LocalDate.now();
+        int anios = hoy.getYear() - fechaMatriculacion.anio();
+        boolean aunNoCumple = hoy.getMonthValue() < fechaMatriculacion.mes()
+                || (hoy.getMonthValue() == fechaMatriculacion.mes()
+                    && hoy.getDayOfMonth() < fechaMatriculacion.dia());
+        if (aunNoCumple) anios--;
+        return anios;
+    }
+
+    public EstadoVehiculo getEstadoVehiculo() {
+        int anios = calcularAntiguedad();
+        if (anios < 4) return EstadoVehiculo.NUEVO;      // 0 a 3 años
+        else if (anios <= 10) return EstadoVehiculo.USADO;
+        else return EstadoVehiculo.VIEJO;
+    }
+
+    public static boolean sonIguales(Vehiculo v1, Vehiculo v2) {
+        return v1.matricula.equals(v2.matricula)
+                && v1.fechaMatriculacion.equals(v2.fechaMatriculacion);
+    }
+
+    @Override
+    public String toString() {
+        return matricula + " (" + fechaMatriculacion + "): " + calcularAntiguedad()
+                + " años, " + getEstadoVehiculo();
+    }
+}
+
+public class TestVehiculo {
+    public static void main(String[] args) {
+        LocalDate hoy = LocalDate.now();
+        Vehiculo a = new Vehiculo("1234ABC", new Fecha(1, 1, hoy.getYear() - 1));
+        Vehiculo b = new Vehiculo("5678DEF", new Fecha(1, 1, hoy.getYear() - 7));
+        Vehiculo c = new Vehiculo("9012GHI", new Fecha(1, 1, hoy.getYear() - 15));
+        Vehiculo copiaDeA = new Vehiculo("1234ABC", new Fecha(1, 1, hoy.getYear() - 1));
+
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
+        System.out.println("a y copiaDeA iguales: " + Vehiculo.sonIguales(a, copiaDeA));
+        System.out.println("a y b iguales: " + Vehiculo.sonIguales(a, b));
+    }
+}
+@end
+
+@lesson m6-8 | Clases bien hechas: Hora, Punto, Libro y Corredor | 20
+En todos los ejercicios de clases piden lo mismo. Si tu clase cumple esta lista, tienes la mayor parte de los puntos:
+@list
+- **Atributos `private`**, siempre.
+- **Constructores**: vacío, con valores (que **validen**) y de copia.
+- **Getters y setters**. Los setters rechazan los datos no válidos.
+- **`toString()`** para poder imprimir el objeto.
+- **`equals(Object)`** si hay que comparar objetos. `==` no vale.
+- **`static`** para contadores compartidos o comparaciones entre dos objetos.
+- **`enum`** para valores fijos (`TipoSexo`, `TipoGenero`) y **`record`** para un conjunto de datos inmutable (`Fecha`).
+@end
+@h Clase y objeto: el plano y la casa
+Una **clase** es el plano de una casa; un **objeto** es una casa construida con ese plano. Puedes construir muchas casas (`new Libro(...)`, `new Libro(...)`) con el mismo plano, y cada una tiene sus propios datos.
+@h Constructor de copia: fotocopia, no segunda llave
+Si escribes `Libro b = a;` **no copias nada**: `a` y `b` son dos llaves de la **misma casa**. Si cambias algo con `b`, lo ves cambiado en `a`. El constructor de copia construye una casa **nueva** con los mismos datos, y a partir de ahí cada una va por su lado.
+@sh
+> Libro b = a;            a ---+
+>                              +--> [ Quijote ]   (una sola casa)
+>                         b ---+
+>
+> Libro b = new Libro(a);  a ----> [ Quijote ]
+>                          b ----> [ Quijote ]     (dos casas distintas)
+@end
+@h Por qué los atributos son private
+Si el atributo fuera público, cualquiera podría escribir `libro.anio = -5`. Con `private`, solo se cambia a través de `setAnio`, que **comprueba** que el valor tiene sentido antes de guardarlo. Es lo que se llama *encapsulación*, y el examen la pide casi siempre.
+@h Tu clase Hora, arreglada
+Mantengo tus constantes `CERO` y `SISTEMA` y el constructor con un parámetro. Cambia lo que fallaba: atributos `int`, asignar con `this.`, validar los segundos y dar formato con `%02d`.
+@code Hora.java
+import java.time.LocalTime;
+
+public class Hora {
+    public static final int CERO = 0, SISTEMA = 1;
+    private int hora, minuto, segundo;
+
+    public Hora(int operacion) {
+        if (operacion == SISTEMA) {
+            LocalTime ahora = LocalTime.now();
+            hora = ahora.getHour();
+            minuto = ahora.getMinute();
+            segundo = ahora.getSecond();
+        }
+        // Si es CERO no hay nada que hacer: los int empiezan en 0
+    }
+
+    public Hora(int hora, int minuto, int segundo) {
+        setHora(hora, minuto, segundo);      // si no es válida, se queda en 00:00:00
+    }
+
+    public Hora(Hora otra) {
+        this(otra.hora, otra.minuto, otra.segundo);
+    }
+
+    private static boolean esValida(int h, int m, int s) {
+        return h >= 0 && h <= 23 && m >= 0 && m <= 59 && s >= 0 && s <= 59;
+    }
+
+    public boolean setHora(int hora, int minuto, int segundo) {
+        if (!esValida(hora, minuto, segundo)) return false;
+        this.hora = hora;
+        this.minuto = minuto;
+        this.segundo = segundo;
+        return true;
+    }
+
+    public int segundosDesdeMedianoche() {
+        return hora * 3600 + minuto * 60 + segundo;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%02d:%02d:%02d", hora, minuto, segundo);
+    }
+}
+@end
+@code TestHora.java
+public class TestHora {
+    public static void main(String[] args) {
+        System.out.println(new Hora(Hora.CERO));
+        System.out.println(new Hora(5, 7, 9));
+        System.out.println(new Hora(25, 0, 0));
+        System.out.println(new Hora(1, 2, 99));
+        System.out.println(new Hora(new Hora(1, 2, 3)).segundosDesdeMedianoche());
+    }
+}
+@out
+00:00:00
+05:07:09
+00:00:00
+00:00:00
+3723
+@end
+@h Punto: lo que le faltaba
+Faltaban los getters y setters, el cuerpo del método `iguales` y, sobre todo, que `equals` **sobrescribiera** el de `Object`. Tu `equals(Punto p)` solo lo **sobrecarga**: con un `Object` como argumento, Java llama al de `Object`. Al sobrescribir `equals`, se sobrescribe también `hashCode`.
+@code Punto.java
+import java.util.Objects;
+
+public class Punto {
+    private double x, y;
+
+    public Punto() { }                                  // x e y valen 0
+    public Punto(double x, double y) { this.x = x; this.y = y; }
+    public Punto(Punto otro) { this(otro.x, otro.y); }
+
+    public double getX() { return x; }
+    public double getY() { return y; }
+    public void setX(double x) { this.x = x; }
+    public void setY(double y) { this.y = y; }
+
+    public double getDistancia(Punto otro) {
+        return Math.sqrt(Math.pow(x - otro.x, 2) + Math.pow(y - otro.y, 2));
+    }
+
+    public double getDistanciaOrigen() {
+        return getDistancia(new Punto());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Punto p && x == p.x && y == p.y;
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(x, y); }
+
+    public static boolean iguales(Punto p1, Punto p2) {   // método de clase
+        return p1.equals(p2);
+    }
+
+    @Override
+    public String toString() { return "(" + x + "," + y + ")"; }
+}
+@end
+@h Libro: los dos fallos
+@code
+// El constructor de copia debe copiar el TÍTULO, no el ISBN
+Libro(Libro otro) {
+    this(otro.isbn, otro.titulo, otro.genero, otro.anio);
+}
+
+// "El año no debe ser posterior al actual": el año actual SÍ vale
+public void setAnio(int anio) {
+    if (anio <= LocalDate.now().getYear()) this.anio = anio;
+}
+@end
+
+@quiz
+? ¿Qué diferencia hay entre `equals(Punto p)` y `equals(Object o)`?
+- Ninguna
++ `equals(Punto p)` **sobrecarga** el método de `Object`; para **sobrescribirlo** el parámetro debe ser `Object`
+- Solo que uno es `static`
+- El primero es más rápido
+= `Object.equals(Object)` es el que usan colecciones y librerías. Con `Punto` como parámetro es otro método, así que no lo llaman.
+? ¿Por qué `new Hora(25, 0, 0)` dejaba la hora en `null` en la versión antigua?
+- Porque 25 es demasiado grande
++ Porque `minuto = hora = segundo = 0` asignaba a los parámetros y los atributos nunca se llenaron
+- Porque faltaba `static`
+- Porque `Integer` no admite 25
+= Dentro del constructor, `hora` es el parámetro. El atributo es `this.hora`.
+? ¿Cuántos corredores cuenta `getNumCorredores()` si creas tres `Corredor`?
+| private static int numCorredores = 0;
+| public Corredor(...) { numCorredores++; ... }
+- 0
+- 1
++ 3
+- Depende del objeto
+= Es un atributo `static`, compartido por todos los objetos. Cada constructor lo incrementa.
+@end
+
+@task
+Completa tu clase `Corredor` según el enunciado: `toString`, getters y setters, `esMayorEdad` y el método que dice cuántos corredores hay. Para la edad, reutiliza la idea de la antigüedad de `Vehiculo`.
+@hint
+Añade a `Fecha` un método `edad()` que cuente los años cumplidos, igual que `calcularAntiguedad`. Y para ocultar el tiempo, guarda una **copia**: `new Hora(tiempoEmpleado)`.
+@solution
+// En Fecha (record): años cumplidos hoy
+public int edad() {
+    LocalDate hoy = LocalDate.now();
+    int anios = hoy.getYear() - anio;
+    if (hoy.getMonthValue() < mes || (hoy.getMonthValue() == mes && hoy.getDayOfMonth() < dia)) anios--;
+    return anios;
+}
+
+// Corredor
+public class Corredor {
+    private String nombre;
+    private TipoSexo sexo;
+    private Fecha nacimiento;
+    private Hora tiempoEmpleado;
+    private static int numCorredores = 0;
+
+    public Corredor(String nombre, TipoSexo sexo, Fecha nacimiento, Hora tiempoEmpleado) {
+        this.nombre = nombre;
+        this.sexo = sexo;
+        this.nacimiento = nacimiento;
+        this.tiempoEmpleado = new Hora(tiempoEmpleado);   // copia: así queda oculto
+        numCorredores++;
+    }
+
+    public static int getNumCorredores() { return numCorredores; }
+
+    public boolean esMayorEdad() { return nacimiento.edad() >= 18; }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public TipoSexo getSexo() { return sexo; }
+    public Fecha getNacimiento() { return nacimiento; }
+    public Hora getTiempoEmpleado() { return new Hora(tiempoEmpleado); }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + sexo + "), nacido el " + nacimiento + ", tiempo " + tiempoEmpleado;
+    }
+}
+@end
+
+@lesson m6-9 | Arrays y matrices: lo que cae | 15
+Con arrays hay cuatro patrones que lo cubren casi todo: **recorrer**, **acumular** (suma, media), **buscar** (con bandera o con `return`) y **recorrer dos dimensiones** (fila y columna). `Vectores` ya los tiene casi todos bien. Faltaba esto.
+@h Cómo imaginarte un array y una matriz
+Un array es una fila de casillas numeradas **desde 0**. Un array de 4 casillas tiene las posiciones 0, 1, 2 y 3. La posición 4 no existe y da `ArrayIndexOutOfBoundsException`. Una matriz es un array de arrays: una tabla con filas y columnas.
+@sh
+> int[] v = {7, 3, 9, 5};
+>   posición:   0   1   2   3
+>   valor:    [ 7 ][ 3 ][ 9 ][ 5 ]        v.length vale 4
+>
+> int[][] m = {{1,2,3},{4,5,6}};
+>            col 0 col 1 col 2
+>   fila 0 [   1     2     3  ]            m[0][2] vale 3
+>   fila 1 [   4     5     6  ]            m.length = 2 filas
+>                                          m[0].length = 3 columnas
+@end
+Recorrer una matriz son **dos bucles uno dentro de otro**: el de fuera va por las filas y el de dentro por las columnas de esa fila. Por cada fila, el de dentro da todas sus vueltas antes de que el de fuera pase a la siguiente.
+@h Arreglos de tu código
+@list
+- **`compararArrays`** devolvía siempre `false`: `iguales` empezaba en `false` y el `if` de la longitud estaba al revés.
+- **`mayorFila`** estaba escrito dentro de `main`, y tenía un `return mayor;` dentro del bucle: un `return` **termina el método** en la primera vuelta.
+- **`puntuaciones[1][0] = 4;`** lanza `NullPointerException`: en `new int[3][]` cada fila está sin crear. Hay que hacer `puntuaciones[1] = new int[3];` antes.
+- **`Sopa.buscarHorizontal`** no devolvía nada.
+@end
+@code RepasoArrays.java
+import java.util.Arrays;
+
+public class RepasoArrays {
+
+    public static boolean compararArrays(int[] a, int[] b) {
+        if (a.length != b.length) return false;
+        for (int i = 0; i < a.length; i++)
+            if (a[i] != b[i]) return false;
+        return true;
+    }
+
+    public static int[] mayorFila(int[][] m) {
+        int[] mayores = new int[m.length];
+        for (int fila = 0; fila < m.length; fila++) {
+            int mayor = m[fila][0];
+            for (int col = 1; col < m[fila].length; col++)
+                if (m[fila][col] > mayor) mayor = m[fila][col];
+            mayores[fila] = mayor;                 // se guarda dentro del bucle
+        }
+        return mayores;                            // y se devuelve FUERA
+    }
+
+    public static boolean buscarHorizontal(char[][] sopa, String palabra) {
+        for (int fila = 0; fila < sopa.length; fila++)
+            if (new String(sopa[fila]).contains(palabra)) return true;
+        return false;
+    }
+
+    public static void burbuja(int[] v) {
+        for (int i = 0; i < v.length - 1; i++)
+            for (int j = 0; j < v.length - 1 - i; j++)
+                if (v[j] > v[j + 1]) {
+                    int aux = v[j];
+                    v[j] = v[j + 1];
+                    v[j + 1] = aux;
+                }
+    }
+
+    public static int busquedaBinaria(int[] v, int valor) {   // v ordenado; devuelve la posición o -1
+        int menor = 0, mayor = v.length - 1;
+        while (menor <= mayor) {
+            int medio = (menor + mayor) / 2;
+            if (v[medio] == valor) return medio;
+            if (valor < v[medio]) mayor = medio - 1;
+            else menor = medio + 1;
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(compararArrays(new int[]{1, 2, 3}, new int[]{1, 2, 3}));
+        System.out.println(compararArrays(new int[]{1, 2, 3}, new int[]{1, 2, 2}));
+        System.out.println(Arrays.toString(mayorFila(new int[][]{{4, 8, 9}, {10, 3, 9}})));
+        char[][] sopa = {"ABCD".toCharArray(), "JAVA".toCharArray()};
+        System.out.println(buscarHorizontal(sopa, "AVA") + " " + buscarHorizontal(sopa, "XYZ"));
+        int[] v = {4, 3, 2, 1};
+        burbuja(v);
+        System.out.println(Arrays.toString(v));
+        System.out.println(busquedaBinaria(new int[]{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 11));
+        System.out.println(busquedaBinaria(new int[]{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 13));
+    }
+}
+@out
+true
+false
+[9, 10]
+true false
+[1, 2, 3, 4]
+9
+-1
+@end
+
+@quiz
+? ¿Qué lanza este código?
+| int[][] p = new int[3][];
+| p[1][0] = 4;
+- `ArrayIndexOutOfBoundsException`
++ `NullPointerException`
+- Nada, crea la fila solo
+- Error de compilación
+= `new int[3][]` crea solo las 3 filas, vacías (`null`). Cada fila hay que crearla: `p[1] = new int[3];`.
+? ¿Qué hace un `return` dentro de un bucle `for`?
+- Pasa a la siguiente vuelta
++ Termina el método entero en ese momento
+- Termina solo el bucle
+- Nada
+= Para salir solo del bucle se usa `break`. `return` abandona el método, y devuelve el valor si lo hay.
+? En una matriz `m`, ¿qué es `m[0].length`?
+- El número de filas
++ El número de columnas de la primera fila
+- El tamaño total
+- Un error
+= `m.length` son las filas. `m[fila].length`, las columnas de esa fila.
+@end
+
+@task
+Para la matriz `{{1,2,3},{4,5,6},{7,8,9}}` calcula: la media de todos los valores, el mínimo y el máximo, la suma de la diagonal descendente y de la ascendente, y la suma de los valores por encima y por debajo de la diagonal descendente (ejercicio 10 de tu PDF de arrays).
+@hint
+La diagonal descendente cumple `fila == col`; la ascendente, `fila + col == 2`; por encima de la descendente, `col > fila`; por debajo, `col < fila`. Un solo doble bucle lo calcula todo.
+@solution Matriz3x3.java
+public class Matriz3x3 {
+    public static void main(String[] args) {
+        int[][] m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        int suma = 0, min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
+        int diagDesc = 0, diagAsc = 0, encima = 0, debajo = 0;
+
+        for (int f = 0; f < m.length; f++) {
+            for (int c = 0; c < m[f].length; c++) {
+                int v = m[f][c];
+                suma += v;
+                if (v < min) min = v;
+                if (v > max) max = v;
+                if (f == c) diagDesc += v;
+                if (f + c == m.length - 1) diagAsc += v;
+                if (c > f) encima += v;
+                if (c < f) debajo += v;
+            }
+        }
+        System.out.println("Media: " + (double) suma / (m.length * m[0].length));
+        System.out.println("Mínimo: " + min + "  Máximo: " + max);
+        System.out.println("Diagonal descendente: " + diagDesc + "  ascendente: " + diagAsc);
+        System.out.println("Por encima: " + encima + "  por debajo: " + debajo);
+    }
+}
+@end
+
+@lesson m6-10 | Simulacro de examen | 30
+Un examen nuevo con el mismo formato que el de entrenamiento. Hazlo **con cronómetro (2 horas), sin mirar nada** y, si puedes, en papel. Después abre las soluciones y corrígete.
+@h 1. Teoría (1 punto)
+@list
+- a) ¿Qué es un constructor de copia y para qué sirve?
+- b) Diferencia entre `==` y `equals` al comparar objetos.
+- c) ¿Qué es un `enum` y cuándo lo usarías?
+- d) ¿Qué ocurre si accedes a `v[v.length]` en un array?
+@end
+@h 2. Lluvias del año (3 puntos)
+Crea un array de 12 enteros con los milímetros de lluvia de cada mes, al azar entre 0 y 150. Con métodos: la **media**, la **posición del mes más lluvioso**, cuántos meses superan un límite recibido como parámetro y un **histograma**, con una `*` por cada 10 mm.
+@h 3. Gimnasio (3 puntos)
+Se registran socios hasta que se teclee `fin` como nombre. Por cada socio se pide el número de semanas (de 1 a 4, **validado**) y, por cada semana, las visitas. Muestra el **socio con más visitas**, la **media de visitas por semana** de todos los socios y **cuántos socios han venido menos de 8 veces** en total.
+@h 4. Producto (3 puntos)
+Clase `Producto` con código, nombre, precio, stock y una categoría (`enum`: `ALIMENTACION`, `HOGAR`, `TECNOLOGIA`). Constructor con valores y de copia, setters que rechazan precios o stock negativos, `aplicarDescuento(porcentaje)` (de 0 a 100, devuelve si se pudo), `valorInventario()`, un contador `static` de productos creados, `equals` por código y `toString`.
+@tip
+Antes de escribir nada, dedica 5 minutos a las partes 2 y 3 a apuntar, para cada resultado, **dónde se inicializa, se modifica y se muestra**. Ese papel es lo que te da el esqueleto.
+@end
+
+@task
+Hazlo completo y compáralo con las soluciones. Anota qué se te ha ido, para repasar justo eso la víspera.
+@hint
+Si te quedas sin tiempo, entrega la parte 4 completa y las otras con la estructura bien hecha. Una clase con constructor, getters y `toString` ya suma puntos.
+@solution text Teoría
+a) Constructor de copia: recibe otro objeto de la misma clase y crea uno nuevo con los mismos valores. Evita
+   compartir la referencia (si no, cambiar uno cambia el otro).
+b) == compara si son el MISMO objeto (la referencia); equals compara el CONTENIDO, si la clase lo sobrescribe.
+c) enum: conjunto fijo de constantes con nombre (TipoSexo.HOMBRE). Se usa para valores cerrados y evita errores de texto.
+d) La posición length no existe (las posiciones van de 0 a length-1): ArrayIndexOutOfBoundsException en ejecución.
+@solution Lluvias.java
+import java.util.Random;
+
+public class Lluvias {
+    static int[] generarLluvias() {
+        Random rnd = new Random();
+        int[] mm = new int[12];
+        for (int mes = 0; mes < mm.length; mes++)
+            mm[mes] = rnd.nextInt(0, 151);                 // 0 a 150
+        return mm;
+    }
+
+    static double getMedia(int[] v) {
+        int suma = 0;
+        for (int x : v) suma += x;
+        return (double) suma / v.length;
+    }
+
+    static int posMayor(int[] v) {
+        int pos = 0;
+        for (int i = 1; i < v.length; i++)
+            if (v[i] > v[pos]) pos = i;
+        return pos;
+    }
+
+    static int contarMayoresQue(int[] v, int limite) {
+        int cont = 0;
+        for (int x : v)
+            if (x > limite) cont++;
+        return cont;
+    }
+
+    static String histograma(int[] v) {
+        String res = "";
+        for (int i = 0; i < v.length; i++)
+            res += String.format("%2d: ", i + 1) + "*".repeat(v[i] / 10) + "\n";
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] lluvias = generarLluvias();
+        System.out.println(histograma(lluvias));
+        System.out.printf("Media: %.1f mm%n", getMedia(lluvias));
+        System.out.println("Mes más lluvioso: " + (posMayor(lluvias) + 1));
+        System.out.println("Meses con más de 100 mm: " + contarMayoresQue(lluvias, 100));
+    }
+}
+@solution Gimnasio.java
+import java.util.Scanner;
+
+public class Gimnasio {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int totalVisitas = 0, totalSemanas = 0, pocoActivos = 0, maxVisitas = -1;
+        String socioTop = "";
+
+        System.out.print("Nombre del socio (fin para terminar): ");
+        String nombre = sc.next();
+        while (!nombre.equalsIgnoreCase("fin")) {
+            int semanas;
+            do {
+                System.out.print("Semanas (1 a 4): ");
+                semanas = sc.nextInt();
+                if (semanas < 1 || semanas > 4) System.out.println("Valor erróneo");
+            } while (semanas < 1 || semanas > 4);
+
+            int visitasSocio = 0;                            // por socio
+            for (int s = 1; s <= semanas; s++) {
+                System.out.print("  Visitas en la semana " + s + ": ");
+                visitasSocio += sc.nextInt();
+            }
+
+            totalVisitas += visitasSocio;
+            totalSemanas += semanas;
+            if (visitasSocio > maxVisitas) {
+                maxVisitas = visitasSocio;
+                socioTop = nombre;
+            }
+            if (visitasSocio < 8) pocoActivos++;
+
+            System.out.print("Nombre del socio (fin para terminar): ");
+            nombre = sc.next();
+        }
+
+        if (totalSemanas > 0) {
+            System.out.println("Socio con más visitas: " + socioTop + " (" + maxVisitas + ")");
+            System.out.printf("Media de visitas por semana: %.2f%n", (double) totalVisitas / totalSemanas);
+            System.out.println("Socios con menos de 8 visitas: " + pocoActivos);
+        } else {
+            System.out.println("No se ha registrado ningún socio.");
+        }
+    }
+}
+@solution Producto.java
+import java.util.Objects;
+
+enum Categoria { ALIMENTACION, HOGAR, TECNOLOGIA }
+
+public class Producto {
+    private static int totalCreados = 0;
+
+    private String codigo;
+    private String nombre;
+    private double precio;
+    private int stock;
+    private Categoria categoria;
+
+    public Producto(String codigo, String nombre, double precio, int stock, Categoria categoria) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.categoria = categoria;
+        setPrecio(precio);
+        setStock(stock);
+        totalCreados++;
+    }
+
+    public Producto(Producto otro) {
+        this(otro.codigo, otro.nombre, otro.precio, otro.stock, otro.categoria);
+    }
+
+    public static int getTotalCreados() { return totalCreados; }
+
+    public String getCodigo() { return codigo; }
+    public double getPrecio() { return precio; }
+    public int getStock() { return stock; }
+
+    public void setPrecio(double precio) { if (precio >= 0) this.precio = precio; }
+    public void setStock(int stock) { if (stock >= 0) this.stock = stock; }
+
+    public boolean aplicarDescuento(double porcentaje) {
+        if (porcentaje < 0 || porcentaje > 100) return false;
+        precio -= precio * porcentaje / 100;
+        return true;
+    }
+
+    public double valorInventario() { return precio * stock; }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Producto p && codigo.equals(p.codigo);
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(codigo); }
+
+    @Override
+    public String toString() {
+        return String.format("%s - %s (%s): %.2f € x %d", codigo, nombre, categoria, precio, stock);
+    }
+
+    public static void main(String[] args) {
+        Producto p = new Producto("A1", "Portátil", 800, 5, Categoria.TECNOLOGIA);
+        Producto copia = new Producto(p);
+        p.aplicarDescuento(10);
+        System.out.println(p);
+        System.out.println(copia);
+        System.out.println(p.equals(copia) + " " + Producto.getTotalCreados());
+        System.out.println(p.aplicarDescuento(150) + " " + p.valorInventario());
+    }
+}
+@end

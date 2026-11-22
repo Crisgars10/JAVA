@@ -1,0 +1,577 @@
+@module m0 | Empezar | Qué es Java, cómo instalarlo y cómo ejecutar tu primer programa.
+
+@lesson m0-1 | Qué es Java y cómo funciona | 6
+Java es un lenguaje **compilado a una máquina virtual**. Tú escribes código fuente en un fichero `.java`, el compilador `javac` lo traduce a *bytecode* (un fichero `.class`) y la **JVM** (Java Virtual Machine) ejecuta ese bytecode. Como existe una JVM para Windows, Linux y macOS, el mismo `.class` funciona en los tres.
+
+@flow
+Hola.java | lo escribes tú
+javac | compila y genera Hola.class
+java | la JVM ejecuta el bytecode
+@end
+
+@h Tres siglas que te van a preguntar
+@list
+- **JVM**: la máquina virtual que ejecuta el bytecode.
+- **JRE**: la JVM más las librerías básicas. Sirve para *ejecutar* programas.
+- **JDK**: el JRE más el compilador `javac` y otras herramientas. Es lo que instalas para *programar*.
+@end
+
+@h Dos tipos de error
+Conviene distinguirlos desde el principio, porque se arreglan de forma distinta.
+@table
+Tipo | Cuándo aparece | Ejemplo
+Compilación | Antes de ejecutar: el programa ni siquiera arranca | Falta un `;`, un tipo incorrecto
+Ejecución | Con el programa en marcha | Dividir entre cero, usar un objeto `null`
+@end
+@tip
+Lee siempre el **primer** mensaje de error del compilador. Muchos de los siguientes son consecuencia del primero.
+@end
+
+@quiz
+? ¿Qué genera el compilador `javac`?
+- Código máquina para Windows
++ Bytecode en un fichero `.class`
+- Un ejecutable `.exe`
+- Otro fichero `.java` optimizado
+= `javac` traduce el código fuente a *bytecode*, que la JVM interpreta en cualquier sistema operativo.
+? Quieres **programar** en Java. ¿Qué necesitas instalar?
+- Solo el JRE
+- Solo la JVM
++ El JDK
+- Un navegador con soporte Java
+= El JDK incluye el compilador `javac`. El JRE solo sirve para ejecutar programas ya compilados.
+? Se te olvida un `;` al final de una línea. ¿Cuándo te enteras?
++ Al compilar: el programa no llega a ejecutarse
+- Al ejecutar, justo en esa línea
+- Nunca, Java lo corrige solo
+- Solo si esa línea llega a ejecutarse
+= Es un error de sintaxis, y los detecta el compilador antes de generar ningún `.class`.
+@end
+
+@task
+Instala un JDK y comprueba en una terminal que `java -version` y `javac -version` responden. Si `javac` no se reconoce, tienes instalado solo el JRE o el JDK no está en el `PATH`.
+@hint
+Descarga una versión LTS reciente (21 o 25). Al instalar en Windows, marca la opción de añadir Java al `PATH`, y abre una terminal nueva después.
+@solution text
+$ java -version
+openjdk version "21.0.x" ...
+$ javac -version
+javac 21.0.x
+@end
+
+@lesson m0-2 | Tu primer programa | 10
+@h Prepara el entorno
+Instala un **JDK LTS** reciente (21 o 25). [Eclipse Temurin](https://adoptium.net/) es gratuito y vale perfectamente. Para escribir código usa un editor con ayuda: [IntelliJ IDEA Community](https://www.jetbrains.com/idea/download/) o [VS Code](https://code.visualstudio.com/) con el *Extension Pack for Java*. Si tu clase usa Eclipse o NetBeans, todo lo que verás aquí funciona igual.
+
+Comprueba la instalación desde la terminal:
+@sh
+java -version
+> openjdk version "21.0.x"
+javac -version
+> javac 21.0.x
+@end
+
+@h Hola mundo
+Crea un fichero llamado exactamente `Hola.java`:
+@code Hola.java
+public class Hola {
+    public static void main(String[] args) {
+        System.out.println("¡Hola, mundo!");
+    }
+}
+@out
+¡Hola, mundo!
+@end
+
+@list
+- `public class Hola`: toda clase pública vive en un fichero con **su mismo nombre**, mayúsculas incluidas.
+- `public static void main(String[] args)`: el punto de entrada. La JVM busca exactamente este método para arrancar.
+- `System.out.println(...)`: escribe y salta de línea. `print` escribe sin saltar; `printf` da formato.
+- `;` termina cada sentencia y `{ }` delimitan bloques.
+@end
+
+@h Compilar y ejecutar
+@sh
+javac Hola.java
+java Hola
+# Desde Java 11 también puedes ejecutar el fichero directamente:
+java Hola.java
+@end
+
+@h Dar formato con printf
+@code
+String nombre = "Ana";
+int edad = 19;
+System.out.println("Hola " + nombre);
+System.out.printf("%s tiene %d años y mide %.2f m%n", nombre, edad, 1.7);
+@out
+Hola Ana
+Ana tiene 19 años y mide 1,70 m
+@end
+@tip
+`%s` texto, `%d` entero, `%.2f` decimal con 2 decimales, `%n` salto de línea. Con el sistema en español el decimal sale con coma (`1,70`).
+@end
+@warn
+El error más repetido de las primeras semanas: `class Hola is public, should be declared in a file named Hola.java`. El nombre del fichero y el de la clase pública deben coincidir exactamente.
+@end
+
+@quiz
+? ¿Qué método busca la JVM para empezar a ejecutar tu programa?
+- `public void inicio()`
+- `static void main()`
++ `public static void main(String[] args)`
+- `public int main(String[] args)`
+= La firma tiene que ser exactamente esa: pública, estática, sin valor de retorno y con un array de `String`.
+? Tienes `public class Saludo`. ¿Cómo se llama el fichero?
+- `saludo.java`
++ `Saludo.java`
+- `Main.java`
+- Cualquier nombre vale
+= Java distingue mayúsculas de minúsculas y exige que coincidan el nombre de la clase pública y el del fichero.
+? ¿Qué diferencia hay entre `print` y `println`?
+- `println` imprime en rojo
++ `println` añade un salto de línea al final
+- `print` solo admite números
+- No hay diferencia
+= Con `print` el siguiente texto sale pegado en la misma línea.
+@end
+
+@task
+Escribe un programa que muestre tu nombre y tu ciclo formativo en dos líneas. Usa un solo `printf` para las dos.
+@hint
+Dentro del texto del `printf` puedes poner `%n` en medio para saltar de línea.
+@solution
+public class Presentacion {
+    public static void main(String[] args) {
+        String nombre = "Cris";
+        String ciclo = "DAM";
+        System.out.printf("Nombre: %s%nCiclo: %s%n", nombre, ciclo);
+    }
+}
+@end
+
+@module m1 | Fundamentos | Variables, operadores, entrada por teclado, condicionales y bucles.
+
+@lesson m1-1 | Variables y tipos de datos | 12
+Una variable es una caja con **nombre** y **tipo**. Java tiene *tipado estático*: declaras el tipo y no puede cambiar después.
+@table
+Tipo | Guarda | Ejemplo
+`int` | Enteros de 32 bits (hasta unos ±2.147 millones) | `int edad = 19;`
+`long` | Enteros de 64 bits, el literal lleva `L` | `long habitantes = 8000000000L;`
+`double` | Decimales de 64 bits. El que usarás casi siempre | `double nota = 7.5;`
+`float` | Decimales de 32 bits, el literal lleva `f` | `float x = 2.5f;`
+`boolean` | `true` o `false` | `boolean activo = true;`
+`char` | Un único carácter, entre comillas simples | `char letra = 'J';`
+`String` | Texto. No es primitivo: es una clase | `String nombre = "Lucía";`
+@end
+@code
+int edad = 19;
+double nota = 7.5;
+boolean aprobado = nota >= 5;
+char letra = 'J';
+String nombre = "Lucía";
+final double IVA = 0.21;   // constante: no se puede reasignar
+var contador = 0;          // el compilador deduce que es int
+@end
+@h Convenciones de nombres
+`camelCase` para variables y métodos (`notaMedia`), `PascalCase` para clases (`CuentaBancaria`), `MAYUSCULAS` para constantes (`IVA`). Un nombre no puede empezar por número ni coincidir con una palabra reservada.
+@warn
+Una variable local hay que inicializarla antes de usarla. `int x; System.out.println(x);` da `variable x might not have been initialized`.
+@end
+@tip
+Comillas dobles = `String`, comillas simples = `char`. `"A"` y `'A'` son cosas distintas.
+@end
+
+@quiz
+? ¿Qué pasa con esta línea?
+| int x = 3.5;
+- Compila y `x` vale 3
+- Compila y `x` vale 4
++ Error de compilación: `possible lossy conversion from double to int`
+- Lanza una excepción al ejecutar
+= Java no convierte un `double` a `int` por su cuenta porque perdería información. Hay que hacerlo con un *casting* explícito.
+? ¿Cuál de estas líneas declara bien un `char`?
+- `char c = "A";`
++ `char c = 'A';`
+- `char c = 'AB';`
+- `Char c = 'A';`
+= Un `char` lleva comillas simples y un solo carácter. `Char` con mayúscula no existe como tipo primitivo.
+? ¿Qué ocurre aquí?
+| final int MAX = 10;
+| MAX = 20;
+- `MAX` pasa a valer 20
+- Se ignora la segunda línea
++ Error de compilación: no se puede reasignar una variable `final`
+- Error de ejecución
+= `final` convierte la variable en constante: tras la primera asignación ya no se puede cambiar.
+@end
+
+@task
+Declara variables para un alumno (nombre, edad, nota media y si repite curso) y muéstralas en una sola línea con `printf`.
+@hint
+Elige el tipo según lo que guarda: `String`, `int`, `double`, `boolean`. Para el `boolean` usa `%b` en el `printf`.
+@solution
+public class Alumno {
+    public static void main(String[] args) {
+        String nombre = "Marta";
+        int edad = 20;
+        double notaMedia = 7.8;
+        boolean repite = false;
+        System.out.printf("%s, %d años, media %.1f, repite: %b%n", nombre, edad, notaMedia, repite);
+    }
+}
+@end
+
+@lesson m1-2 | Operadores y casting | 12
+Los operadores aritméticos son `+ - * / %`. El que más tropieza a quien llega es la **división entera**: si los dos operandos son `int`, el resultado también lo es y se descartan los decimales.
+@code
+System.out.println(7 / 2);     // 3  (división entera)
+System.out.println(7 / 2.0);   // 3.5
+System.out.println(7 % 2);     // 1  (resto)
+int a = 5;
+a++;          // a vale 6
+a += 10;      // a vale 16
+@out
+3
+3.5
+1
+@end
+@h Casting
+Convertir un tipo en otro. De pequeño a grande es automático (`int` a `double`). De grande a pequeño hay que pedirlo y se pierde información.
+@code
+double d = 9.99;
+int i = (int) d;                      // 9: trunca, no redondea
+int total = 7, n = 2;
+double media = (double) total / n;    // 3.5
+double mala = total / n;              // 3.0: la división ya fue entera
+@end
+@h Comparar y combinar condiciones
+`== != < > <= >=` devuelven un `boolean`. Se combinan con `&&` (y), `||` (o) y `!` (no). Funcionan en **cortocircuito**: si con la primera parte ya se sabe el resultado, la segunda no se evalúa.
+@warn
+Con objetos como `String`, `==` compara si son *el mismo objeto*, no si tienen el mismo texto. Para el contenido se usa `.equals()` (lo verás en la lección de Strings).
+@end
+
+@quiz
+? ¿Qué muestra esto?
+| System.out.println(10 / 4);
++ 2
+- 2.5
+- 3
+- 2.0
+= Los dos operandos son `int`, así que es división entera: 2 y se descarta el 0.5.
+? ¿Cuál es el valor de `a` y `b` al final?
+| int a = 5;
+| int b = a++;
+- `a = 5`, `b = 5`
++ `a = 6`, `b = 5`
+- `a = 6`, `b = 6`
+- `a = 5`, `b = 6`
+= `a++` devuelve el valor **antes** de incrementar. Con `++a` sería al revés.
+? ¿Qué imprime?
+| System.out.println("Suma: " + 5 + 3);
+- `Suma: 8`
++ `Suma: 53`
+- `Suma: 5 3`
+- Error de compilación
+= En cuanto hay un `String`, el `+` concatena de izquierda a derecha: primero `"Suma: 5"` y luego `"Suma: 53"`. Para sumar, hay que poner paréntesis: `(5 + 3)`.
+@end
+
+@task
+Tienes `int segundos = 7265;`. Muestra el tiempo como `2h 1m 5s` usando solo `/` y `%`.
+@hint
+Las horas son `segundos / 3600`. Lo que sobra es `segundos % 3600`; de ahí salen los minutos dividiendo entre 60 y los segundos con el resto.
+@solution
+int segundos = 7265;
+int horas = segundos / 3600;           // 2
+int minutos = (segundos % 3600) / 60;  // 1
+int seg = segundos % 60;               // 5
+System.out.println(horas + "h " + minutos + "m " + seg + "s");
+@end
+
+@lesson m1-3 | Leer datos del teclado | 10
+La clase `Scanner` lee lo que escribe el usuario. Hay que importarla y crearla una vez.
+@code Saludo.java
+import java.util.Scanner;
+
+public class Saludo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Nombre: ");
+        String nombre = sc.nextLine();
+        System.out.print("Edad: ");
+        int edad = sc.nextInt();
+        System.out.println(nombre + " tendrá " + (edad + 1) + " el año que viene");
+        sc.close();
+    }
+}
+@end
+@table
+Método | Lee
+`nextLine()` | Una línea entera, con espacios
+`next()` | Una palabra (hasta el siguiente espacio)
+`nextInt()` | Un entero
+`nextDouble()` | Un decimal
+@end
+@warn
+**El fallo clásico.** `nextInt()` lee el número pero deja el salto de línea en el buffer, así que un `nextLine()` justo después devuelve una cadena vacía.
+@end
+@code
+int edad = sc.nextInt();
+sc.nextLine();                     // consume el salto de línea que sobra
+String ciudad = sc.nextLine();     // ahora sí lee lo que escribe el usuario
+
+// Alternativa robusta: leer siempre líneas y convertir
+int edad2 = Integer.parseInt(sc.nextLine());
+@end
+@tip
+Con el sistema en español, `nextDouble()` espera la coma decimal (`2,5`). Si escribes `2.5` salta `InputMismatchException`.
+@end
+
+@quiz
+? ¿Qué hay que importar para usar `Scanner`?
+- `java.io.Scanner`
++ `java.util.Scanner`
+- `java.lang.Scanner`
+- Nada, está siempre disponible
+= `Scanner` está en `java.util`. Las clases de `java.lang` (como `String` o `Math`) sí se importan solas.
+? Haces `nextInt()` y a continuación `nextLine()`. ¿Por qué este último devuelve texto vacío?
+- Porque `nextLine()` está estropeado
++ Porque `nextInt()` no consume el salto de línea que escribió el usuario
+- Porque hay que cerrar el `Scanner` antes
+- Porque `nextLine()` solo lee números
+= El `nextLine()` se encuentra el Intro pendiente y lo toma como una línea vacía.
+? El usuario escribe `abc` y tu código hace `sc.nextInt()`. ¿Qué ocurre?
+- Devuelve 0
+- Devuelve -1
+- Espera otra entrada
++ Lanza `InputMismatchException`
+= `Scanner` no puede convertir el texto a entero. Más adelante lo controlarás con `try/catch`.
+@end
+
+@task
+Pide dos números decimales y muestra su suma, resta, producto y división con dos decimales.
+@hint
+Lee con `nextDouble()` y muestra con `printf("%.2f%n", ...)`. Recuerda: con configuración española se escribe `2,5`.
+@solution
+import java.util.Scanner;
+
+public class Calculadora {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Primer número: ");
+        double a = sc.nextDouble();
+        System.out.print("Segundo número: ");
+        double b = sc.nextDouble();
+        System.out.printf("Suma: %.2f%n", a + b);
+        System.out.printf("Resta: %.2f%n", a - b);
+        System.out.printf("Producto: %.2f%n", a * b);
+        System.out.printf("División: %.2f%n", a / b);
+    }
+}
+@end
+
+@lesson m1-4 | Condicionales: if y switch | 12
+@code
+int nota = 6;
+if (nota >= 9) {
+    System.out.println("Sobresaliente");
+} else if (nota >= 7) {
+    System.out.println("Notable");
+} else if (nota >= 5) {
+    System.out.println("Aprobado");
+} else {
+    System.out.println("Suspenso");
+}
+@out
+Aprobado
+@end
+@h switch
+Sirve cuando comparas **una variable con valores concretos**. Hay dos formas: la clásica (con `break`) y la moderna con flecha (Java 14+).
+@code
+int dia = 3;
+switch (dia) {
+    case 1: System.out.println("Lunes"); break;
+    case 2: System.out.println("Martes"); break;
+    case 3: System.out.println("Miércoles"); break;
+    default: System.out.println("Otro día");
+}
+
+// Forma moderna: sin break, sin "caída"
+String nombre = switch (dia) {
+    case 1 -> "Lunes";
+    case 2 -> "Martes";
+    case 3 -> "Miércoles";
+    default -> "Otro día";
+};
+@end
+@warn
+En el `switch` clásico, si olvidas `break` la ejecución **cae** al `case` siguiente (*fall-through*). En la forma con flecha no ocurre.
+@end
+@tip
+Para decisiones sencillas existe el operador ternario: `String r = nota >= 5 ? "Aprobado" : "Suspenso";`
+@end
+@warn
+`if (x = 5)` es un error de compilación. Asignar es `=`, comparar es `==`.
+@end
+
+@quiz
+? ¿Qué imprime con `n = 1`?
+| switch (n) {
+|     case 1: System.out.print("A");
+|     case 2: System.out.print("B"); break;
+|     case 3: System.out.print("C");
+| }
+- `A`
++ `AB`
+- `ABC`
+- `B`
+= Entra en `case 1`, no hay `break`, cae a `case 2`, imprime `B` y ahí sí se detiene.
+? Con `a = 0`, ¿por qué esto no lanza una excepción?
+| if (a > 0 && 10 / a > 2) { ... }
+- Porque 10 / 0 vale 0
++ Porque `&&` hace cortocircuito: si `a > 0` es falso, no evalúa la parte derecha
+- Porque Java ignora la división por cero
+- Sí lanza excepción
+= Al ser falso el primer operando, el resultado de `&&` ya es falso y no se calcula `10 / a`.
+? ¿Qué error da `if (x = 5) { ... }` con `int x`?
+- Ninguno, es válido
++ `incompatible types: int cannot be converted to boolean`
+- `NullPointerException`
+- Compila con un aviso
+= Una asignación devuelve un `int`, y `if` exige un `boolean`. Seguramente querías `==`.
+@end
+
+@task
+Pide un año y di si es bisiesto. Lo es si es divisible por 4 y no por 100, o si es divisible por 400.
+@hint
+Necesitas `%` para la divisibilidad y combinar con `&&` y `||`. Usa paréntesis para que quede claro qué se agrupa.
+@solution
+import java.util.Scanner;
+
+public class Bisiesto {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Año: ");
+        int anio = sc.nextInt();
+        boolean bisiesto = (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0;
+        System.out.println(anio + (bisiesto ? " es bisiesto" : " no es bisiesto"));
+    }
+}
+@end
+
+@lesson m1-5 | Bucles: for, while y do-while | 14
+Un bucle repite un bloque mientras se cumpla una condición. Elegir cuál usar es sobre todo cuestión de saber cuántas vueltas hay.
+@table
+Bucle | Úsalo cuando | Mínimo de vueltas
+`for` | Sabes cuántas veces repetir | 0
+`while` | Repites mientras se cumpla algo | 0
+`do-while` | Debe ejecutarse al menos una vez (menús, validar datos) | 1
+@end
+@code
+for (int i = 1; i <= 5; i++) {
+    System.out.println("Vuelta " + i);
+}
+
+int n = 10;
+while (n > 0) {
+    n -= 3;                      // 7, 4, 1, -2
+}
+
+String clave;
+do {
+    System.out.print("Clave: ");
+    clave = sc.nextLine();
+} while (!clave.equals("1234"));
+@end
+@h break y continue
+`break` sale del bucle. `continue` salta a la siguiente vuelta.
+@code
+for (int i = 1; i <= 10; i++) {
+    if (i % 2 == 0) continue;    // salta los pares
+    if (i > 7) break;            // sale del bucle
+    System.out.print(i + " ");
+}
+@out
+1 3 5 7
+@end
+@h Bucles anidados
+El bucle de dentro completa todas sus vueltas por cada vuelta del de fuera. Así se dibujan figuras y se recorren tablas.
+@code
+for (int fila = 1; fila <= 4; fila++) {
+    for (int col = 1; col <= fila; col++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+@out
+*
+**
+***
+****
+@end
+@warn
+Dos descuidos típicos: olvidar el `i++` (bucle infinito) y poner un `;` justo después del `for (...)`, que lo deja con el cuerpo vacío.
+@end
+@tip
+Si no entiendes qué hace un bucle, haz una **traza** en papel: una columna por variable y una fila por vuelta. Es lo que te pedirán en el examen.
+@end
+
+@quiz
+? ¿Qué imprime?
+| for (int i = 0; i < 3; i++) {
+|     System.out.print(i);
+| }
+- `123`
++ `012`
+- `0123`
+- `012` en tres líneas
+= Empieza en 0 y se detiene cuando `i < 3` deja de cumplirse, o sea, con 0, 1 y 2.
+? Con `int i = 10;`, ¿cuántas veces entra en el cuerpo cada bucle?
+| while (i < 5) { ... }
+| do { ... } while (i < 5);
+- `while`: 1, `do-while`: 1
+- `while`: 0, `do-while`: 0
++ `while`: 0, `do-while`: 1
+- `while`: 1, `do-while`: 0
+= `do-while` comprueba la condición **después** del cuerpo, por eso siempre hace una vuelta.
+? ¿Cuántos asteriscos imprime en total el ejemplo del triángulo (filas 1 a 4)?
+- 4
+- 8
++ 10
+- 16
+= 1 + 2 + 3 + 4 = 10.
+@end
+
+@task
+Haz un menú con `do-while`: `1. Saludar`, `2. Sumar dos números`, `0. Salir`. Se repite hasta que el usuario elija 0.
+@hint
+Declara `int opcion;` **antes** del `do`, para poder usarla en la condición del `while`. Dentro, un `switch` decide qué hacer.
+@solution
+import java.util.Scanner;
+
+public class Menu {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int opcion;
+        do {
+            System.out.println("1. Saludar");
+            System.out.println("2. Sumar dos números");
+            System.out.println("0. Salir");
+            System.out.print("Opción: ");
+            opcion = sc.nextInt();
+            switch (opcion) {
+                case 1 -> System.out.println("¡Hola!");
+                case 2 -> {
+                    System.out.print("a: ");
+                    int a = sc.nextInt();
+                    System.out.print("b: ");
+                    int b = sc.nextInt();
+                    System.out.println("Suma: " + (a + b));
+                }
+                case 0 -> System.out.println("Adiós");
+                default -> System.out.println("Opción no válida");
+            }
+        } while (opcion != 0);
+    }
+}
+@end
